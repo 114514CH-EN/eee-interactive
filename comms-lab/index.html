@@ -47,8 +47,8 @@ table.sum td:nth-child(2){font:600 14px var(--mono);white-space:nowrap}table.sum
 <header>
   <div class="tag">COMMUNICATION SYSTEMS (LI) · FOR AEROSPACE A (LH)</div>
   <h1>通信链路实验室</h1>
-  <p><strong>官方 Lab 1（Source Coding）</strong>在最前面：自己写编码器、解码器、码表检查器，压缩真实文本，看统计不准时多花多少比特。后面的实验 1–7 沿着讲义的「通信系统通用模型」走一遍：信源编码 → 信道容量 → 无线传播 → 模拟信号数字化 → 噪声里判决 → 滤波。实验 1–2 接着 Week 3 的信源编码讲；实验 3–7 的公式都来自课程的 <em>Useful Equations</em>，后面几周才会细讲，可以当预习。实验 12–13 对应 Week 7：kTB 热噪声和放大器，电平越多越怕噪声。</p>
-  <nav><a href="../">← 所有互动页</a><a href="#lab8">Lab 1 · Task 1 编码器</a><a href="#lab9">Task 2 解码器与码表检查</a><a href="#lab10">Task 3 压缩真实文本</a><a href="#lab11">Task 4 统计不准时</a><a href="#lab1">实验 1 前缀码解码</a><a href="#lab2">实验 2 分组编码逼近熵</a><a href="#lab3">实验 3 信道容量</a><a href="#lab4">实验 4 无线链路预算</a><a href="#lab5">实验 5 量化噪声</a><a href="#lab6">实验 6 噪声中的误码</a><a href="#lab7">实验 7 Butterworth / Chebyshev</a><a href="#lab12">实验 12 热噪声 kTB</a><a href="#lab13">实验 13 多电平与噪声</a></nav>
+  <p><strong>官方 Lab 1（Source Coding）</strong>在最前面：自己写编码器、解码器、码表检查器，压缩真实文本，看统计不准时多花多少比特。后面的实验 1–7 沿着讲义的「通信系统通用模型」走一遍：信源编码 → 信道容量 → 无线传播 → 模拟信号数字化 → 噪声里判决 → 滤波。实验 1–2 接着 Week 3 的信源编码讲；实验 3–7 的公式都来自课程的 <em>Useful Equations</em>，后面几周才会细讲，可以当预习。实验 12–13 对应 Week 7：kTB 热噪声和放大器，电平越多越怕噪声。实验 14–15 对应 Week 9：采样、混叠和重建（采样保持 / 线性插值），离散卷积和 FIR / IIR。实验 16–17 对应 Week 10：双绞线、同轴、光纤的损耗预算，全反射、数值孔径和带宽–距离积。</p>
+  <nav><a href="../">← 所有互动页</a><a href="#lab8">Lab 1 · Task 1 编码器</a><a href="#lab9">Task 2 解码器与码表检查</a><a href="#lab10">Task 3 压缩真实文本</a><a href="#lab11">Task 4 统计不准时</a><a href="#lab1">实验 1 前缀码解码</a><a href="#lab2">实验 2 分组编码逼近熵</a><a href="#lab3">实验 3 信道容量</a><a href="#lab4">实验 4 无线链路预算</a><a href="#lab5">实验 5 量化噪声</a><a href="#lab6">实验 6 噪声中的误码</a><a href="#lab7">实验 7 Butterworth / Chebyshev</a><a href="#lab12">实验 12 热噪声 kTB</a><a href="#lab13">实验 13 多电平与噪声</a><a href="#lab14">实验 14 采样与混叠</a><a href="#lab15">实验 15 卷积 FIR / IIR</a><a href="#lab16">实验 16 线缆损耗</a><a href="#lab17">实验 17 光纤</a></nav>
 </header>
 
 <div class="grouphead" id="lab1-official">
@@ -293,6 +293,79 @@ So what should an encoder do when the statistics are unknown? In practice it has
   <div class="stage one"><canvas id="mSer" height="230" aria-label="误符号率随噪声的变化"></canvas></div>
   <div class="read"><div><small>电平间距 d / 安全距离 d/2</small><b id="mD" style="font-size:15px"></b></div><div><small>d/2 是几个 σ</small><b id="mK" style="font-size:15px"></b></div><div><small>误符号率：理论 / 这一屏</small><b id="mSer2" style="font-size:15px"></b></div><div><small>Hartley：2B log₂m</small><b id="mH" style="font-size:15px"></b></div><div><small>讲义判据 m ≤ √(1 + P/N)</small><b id="mMax" style="font-size:15px"></b></div><div><small>Shannon：B log₂(1 + P/N)</small><b id="mC" style="font-size:15px"></b></div></div>
   <p class="note"><strong>理论误符号率</strong>（m 级等间距，判决门限在相邻电平中点，高斯噪声）：中间的电平两边都可能错，最上和最下的只有一边，平均是 2(1 − 1/m)·Q(d/2σ)，Q(x) = 1 − Φ(x)。m = 2 时就是实验 6 的 1 − Φ(d/2σ)。<strong>讲义判据只是数量级：</strong>它把「噪声 rms 那么宽」当成格子宽度，所以按它分出的 m 个电平实际误符号率并不小（d/2 只有约 0.5σ）。Shannon 定律本身是严格的，但它说的是用足够长、足够聪明的编码才能逼近的上限，不是「把电压切成 m 份」直接能做到的。这里 P 取满幅 (1 V)²、N = σ²。</p>
+</section>
+
+<div class="grouphead" id="week9">
+  <div class="tag">WEEK 9–10 · SAMPLING, RECONSTRUCTION, FILTERS · WIRED & OPTICAL MEDIA</div>
+  <h2>实验 14–17：采样和重建、离散卷积、线缆损耗、光纤</h2>
+  <p>对应 Week 9 讲义（采样定理、混叠、采样保持与线性插值、FIR / IIR）和 Week 10 讲义（双绞线、同轴、光纤的损耗与带宽）。滤波器原型（Butterworth / Chebyshev）见实验 7，量化噪声见实验 5。</p>
+</div>
+
+<section class="panel" id="lab14">
+  <div class="tag">实验 14 · Week 9 · Sampling Theorem · Aliasing · Interpolation</div>
+  <h2>采样：每秒取 f<sub>s</sub> 个点，频谱每隔 f<sub>s</sub> 复制一份</h2>
+  <p class="lead">一个 f<sub>0</sub> 的余弦按 f<sub>s</sub> 采样后，频谱里除了 ±f<sub>0</sub>，还会在 kf<sub>s</sub> ± f<sub>0</sub> 出现一模一样的「像」。只有 f<sub>0</sub> &lt; f<sub>s</sub>/2 时，最低的那根才是原信号；否则用截止 f<sub>s</sub>/2 的低通重建出来的是另一个频率（混叠）。下面的图：蓝线是原信号，黑点是样本，橙线是按你选的方法重建出来的波形；频谱里的曲线是重建滤波器的响应，竖线乘上它才是最后输出的大小。</p>
+  <div class="btns" role="group" aria-label="预设"><button data-a="1,8,ideal">Tutorial：1 kHz，8 kHz 采样</button><button data-a="3,8,ideal">3 kHz（还在 f<sub>s</sub>/2 以内）</button><button data-a="5,8,ideal">5 kHz：混叠成 3 kHz</button><button data-a="7,8,ideal">7 kHz：混叠成 1 kHz</button><button data-a="1,8,zoh">1 kHz，采样保持重建</button><button data-a="1,8,lin">1 kHz，线性插值重建</button><button data-a="3,8,zoh">3 kHz，采样保持（像更难压）</button><button data-a="20,44.1,zoh">CD：20 kHz，44.1 kHz</button></div>
+  <div class="controls">
+    <div class="ctl"><label for="aF0">信号频率 f<sub>0</sub> (kHz)</label><input id="aF0" type="range" min="0.1" max="24" step="0.1" value="1"><output id="aF0O"></output></div>
+    <div class="ctl"><label for="aFs">采样率 f<sub>s</sub> (kHz)</label><input id="aFs" type="range" min="2" max="48" step="0.1" value="8"><output id="aFsO"></output></div>
+    <div class="ctl"><label for="aM">重建方法</label><select id="aM"><option value="ideal">理想低通（截止 f<sub>s</sub>/2）</option><option value="zoh">采样保持（台阶，|sinc|）</option><option value="lin">线性插值（折线，sinc²）</option></select><span></span></div>
+  </div>
+  <div class="stage one"><canvas id="aT" height="250" aria-label="原信号、样本和重建波形"></canvas></div>
+  <div class="stage one"><canvas id="aS" height="230" aria-label="采样后的频谱与重建滤波器响应"></canvas></div>
+  <div class="read"><div><small>奈奎斯特频率 f<sub>s</sub>/2</small><b id="aNy"></b></div><div><small>每个周期几个样本 f<sub>s</sub>/f<sub>0</sub></small><b id="aPer"></b></div><div><small>重建后听到的频率</small><b id="aHear" style="font-size:15px"></b></div><div><small>最近的像在</small><b id="aImg" style="font-size:15px"></b></div><div><small>信号被压低 / 最近的像被压低</small><b id="aAtt" style="font-size:15px"></b></div></div>
+  <p class="note"><strong>为什么像在 kf<sub>s</sub> ± f<sub>0</sub>：</strong>样本只记得 cos(2πf<sub>0</sub>nT)，而 cos(2π(f<sub>s</sub> − f<sub>0</sub>)nT) = cos(2πn − 2πf<sub>0</sub>nT) 在每个采样点上取值完全一样，样本分不出它们。<strong>采样保持</strong>把每个样本拉成宽 T 的矩形，频率响应 T·sin(πfT)/(πfT)，零点正好在 f<sub>s</sub> 的整数倍，所以像被压低但没消失，信号本身也被压低一点（下垂）。<strong>线性插值</strong>的三角形 = 两个矩形卷积，响应是 sinc²，像被压得多一倍（dB 翻倍）。</p>
+</section>
+
+<section class="panel" id="lab15">
+  <div class="tag">实验 15 · Week 9 · Digital Filters · Convolution · FIR / IIR</div>
+  <h2>卷积一步步：把 h 翻过来，滑到 n，对齐相乘再相加</h2>
+  <p class="lead">数字滤波器的输出 y[n] = Σ<sub>k</sub> h[k]·x[n − k]：把冲激响应 h 翻转、平移到 n，和输入重叠的地方逐点相乘再加起来。默认是讲义第 26 页的例子：x[n] 在 n = 3…6 为 1，h 是 3 点滑动平均（三个 1/3）。拖动 n 看 y[n] 一个一个长出来。换成 IIR 时，h 有无限多项，但用递推式 y[n] = a·y[n − 1] + (1 − a)·x[n] 只要记住上一个输出。</p>
+  <div class="btns" role="group" aria-label="预设"><button data-c="rect,ma3,5">讲义例子：n = 5</button><button data-c="rect,ma3,8">讲义例子：n = 8（最后一个非零）</button><button data-c="rect,ma5,6">5 点滑动平均</button><button data-c="rect,diff,3">差分 h = [1, −1]（高通）</button><button data-c="step,ma3,6">阶跃输入</button><button data-c="rect,iir,9">IIR：a = 0.5</button></div>
+  <div class="controls">
+    <div class="ctl"><label for="cX">输入 x[n]</label><select id="cX"><option value="rect">矩形：n = 3…6 为 1（讲义）</option><option value="step">阶跃：n ≥ 3 为 1</option><option value="imp">冲激：只有 n = 3 为 1</option><option value="alt">交替 +1 / −1（最高频）</option></select><span></span></div>
+    <div class="ctl"><label for="cH">滤波器 h[n]</label><select id="cH"><option value="ma3">FIR：3 点滑动平均（1/3, 1/3, 1/3）</option><option value="ma5">FIR：5 点滑动平均（5 个 1/5）</option><option value="diff">FIR：差分（1, −1）</option><option value="iir">IIR：y[n] = 0.5y[n − 1] + 0.5x[n]</option></select><span></span></div>
+    <div class="ctl"><label for="cN">现在算到 n =</label><input id="cN" type="range" min="0" max="15" step="1" value="5"><output id="cNO"></output></div>
+  </div>
+  <div class="btns"><button id="cPlay" class="play">▶ 从头播放</button></div>
+  <div class="stage one"><canvas id="cK" height="210" aria-label="x[k] 和翻转平移后的 h[n−k]"></canvas></div>
+  <div class="stage even"><canvas id="cY" height="200" aria-label="输出 y[n]"></canvas><canvas id="cF" height="200" aria-label="滤波器幅频响应"></canvas></div>
+  <div class="read"><div><small>这一步的算式</small><b id="cEq" style="font-size:14px"></b></div><div><small>y[n]</small><b id="cYv"></b></div><div><small>类型 / 冲激响应长度</small><b id="cTy" style="font-size:15px"></b></div><div><small>输出长度 = 输入长度 + h 长度 − 1</small><b id="cLen" style="font-size:15px"></b></div><div><small>|H| 在直流 / 最高频 (ω = π)</small><b id="cG" style="font-size:15px"></b></div></div>
+  <p class="note"><strong>为什么是「翻转」：</strong>y[n] 要用到「现在」的输入 x[n] 乘 h[0]、「上一个」x[n − 1] 乘 h[1]……越早的输入配越后面的系数，把 h 画在 k 轴上就是倒过来的。<strong>滑动平均为什么是低通：</strong>3 个相邻样本平均后，慢变化的部分保留，快速跳动的部分（比如 +1、−1 交替）被抵消。差分正好相反，常数输入输出为 0，是最简单的高通。<strong>FIR / IIR：</strong>FIR 只用当前和前 M 个输入，冲激响应 M + 1 点后就是 0；IIR 还用到以前的输出，一个冲激进去后输出永远衰减但不归零。</p>
+</section>
+
+<section class="panel" id="lab16">
+  <div class="tag">实验 16 · Week 10 · Twisted Pair · Coaxial Cable · Optical Fibre</div>
+  <h2>有线链路预算：dB 随距离线性增加，铜线的 dB/m 还随 √f 增加</h2>
+  <p class="lead">发射功率（dBm）减去 线缆损耗（dB/km × 距离），就是接收功率；它必须高于接收机灵敏度。铜线（双绞线、同轴）的损耗主要来自导体电阻，频率越高电流越挤到导体表面（趋肤效应），每米损耗约按 √f 增加：讲义第 12 页的双绞线表 6 / 12 / 20 dB（每 300 m，1 / 4 / 10 MHz）正好贴着 6√f。光纤的损耗只看光的波长，和你在上面调制多快的信号无关。</p>
+  <div class="btns" role="group" aria-label="预设"><button data-l="tp,10,0.1,0,-30">以太网：双绞线 10 MHz，100 m</button><button data-l="tp,100,0.1,0,-30">双绞线 100 MHz，100 m</button><button data-l="rg58,100,0.1,0,-30">RG-58 同轴 100 MHz，100 m</button><button data-l="rg6,1000,0.05,0,-30">电视线 RG-6，1 GHz，50 m</button><button data-l="smf,1000,80,3,-30">单模光纤 80 km</button></div>
+  <div class="controls">
+    <div class="ctl"><label for="lM">介质</label><select id="lM"><option value="tp">双绞线（6√f dB / 300 m）</option><option value="rg58">同轴 RG-58（细）</option><option value="rg6">同轴 RG-6（电视线）</option><option value="mmf">多模光纤（≈ 1 dB/km）</option><option value="smf">单模光纤（0.3 dB/km）</option></select><span></span></div>
+    <div class="ctl"><label for="lF">信号频率 / 带宽 (MHz)</label><input id="lF" type="range" min="0.1" max="1000" step="0.1" value="10"><output id="lFO"></output></div>
+    <div class="ctl"><label for="lD">距离 (km)</label><input id="lD" type="range" min="0.01" max="200" step="0.01" value="0.1"><output id="lDO"></output></div>
+    <div class="ctl"><label for="lP">发射功率 (dBm)</label><input id="lP" type="range" min="-10" max="20" step="1" value="0"><output id="lPO"></output></div>
+    <div class="ctl"><label for="lS">接收灵敏度 (dBm)</label><input id="lS" type="range" min="-60" max="-10" step="1" value="-30"><output id="lSO"></output></div>
+  </div>
+  <div class="stage one"><canvas id="lC" height="290" aria-label="各种介质的接收功率随距离"></canvas></div>
+  <div class="read"><div><small>这种介质在此频率的损耗</small><b id="lA" style="font-size:15px"></b></div><div><small>总损耗</small><b id="lL"></b></div><div><small>接收功率</small><b id="lR"></b></div><div><small>余量（接收 − 灵敏度）</small><b id="lMg"></b></div><div><small>最远距离</small><b id="lMax"></b></div></div>
+  <p class="note"><strong>同轴的数是近似值</strong>（按讲义第 17 页的图和常见数据表拟合成 a√f + bf）。看点：① 距离翻倍，dB 损耗翻倍，接收功率（mW）却是平方地减少；② 频率 ×4，铜线 dB/m 只 ×2；③ 光纤 0.3 dB/km 和铜线的几十 dB/km 差了两个数量级，长距离只能用光纤。光纤的真正限制常常是<strong>色散带来的带宽</strong>（实验 17），不是损耗。</p>
+</section>
+
+<section class="panel" id="lab17">
+  <div class="tag">实验 17 · Week 10 · Total Internal Reflection · Numerical Aperture · Bandwidth–Distance</div>
+  <h2>光纤：芯的折射率比包层大一点点，光就被「关」在芯里</h2>
+  <p class="lead">光从高折射率 n<sub>1</sub>（纤芯）射向低折射率 n<sub>2</sub>（包层）时，和法线的夹角大于临界角 θ<sub>c</sub> = arcsin(n<sub>2</sub>/n<sub>1</sub>) 就全反射。换到光纤入口，从轴线量起的入射角要小于接收半角 arcsin(NA)，NA = √(n<sub>1</sub>² − n<sub>2</sub>²)。超出这个锥的光会在第一次碰到包层时漏出去。下面的图纵向放大了，便于看清楚。</p>
+  <div class="btns" role="group" aria-label="预设"><button data-o="1.48,1.46,8,500,2">讲义量级：n₁ 1.48，n₂ 1.46，8°</button><button data-o="1.48,1.46,16,500,2">16°：超出接收锥</button><button data-o="1.5,1.0,40,500,2">玻璃棒放在空气里</button><button data-o="1.48,1.46,8,500,0.1">多模 500 MHz·km，100 m</button><button data-o="1.48,1.46,8,500,10">多模 10 km：带宽只剩 50 MHz</button></div>
+  <div class="controls">
+    <div class="ctl"><label for="oN1">纤芯 n<sub>1</sub></label><input id="oN1" type="range" min="1.3" max="1.6" step="0.005" value="1.48"><output id="oN1O"></output></div>
+    <div class="ctl"><label for="oN2">包层 n<sub>2</sub></label><input id="oN2" type="range" min="1.0" max="1.6" step="0.005" value="1.46"><output id="oN2O"></output></div>
+    <div class="ctl"><label for="oT">入射角（从轴线量，空气中）</label><input id="oT" type="range" min="0" max="60" step="0.5" value="8"><output id="oTO"></output></div>
+    <div class="ctl"><label for="oB">带宽–距离积 (MHz·km)</label><input id="oB" type="range" min="10" max="5000" step="10" value="500"><output id="oBO"></output></div>
+    <div class="ctl"><label for="oL">光纤长度 (km)</label><input id="oL" type="range" min="0.05" max="50" step="0.05" value="2"><output id="oLO"></output></div>
+  </div>
+  <div class="stage one"><canvas id="oC" height="230" aria-label="光线在光纤里的路径"></canvas></div>
+  <div class="read"><div><small>临界角 θ<sub>c</sub> = arcsin(n<sub>2</sub>/n<sub>1</sub>)</small><b id="oTc"></b></div><div><small>NA = √(n<sub>1</sub>² − n<sub>2</sub>²) / 接收半角</small><b id="oNA" style="font-size:15px"></b></div><div><small>芯内和轴线夹角 / 打到界面的入射角</small><b id="oIn" style="font-size:15px"></b></div><div><small>结果</small><b id="oRes" style="font-size:15px"></b></div><div><small>这段长度能用的带宽 = 积 ÷ 长度</small><b id="oBW"></b></div></div>
+  <p class="note"><strong>两个角别混：</strong>临界角从界面的法线量起（越大越「贴着」界面）；接收角从光纤轴线量起（越小越「正对」光纤）。讲义第 20 页说「大于等于临界角的入射光被导引」，说的是光线在芯和包层界面上的角度。<strong>带宽–距离积：</strong>多模光纤里不同路径（模式）走的路程不一样长，一个短脉冲到终点会被拉宽；光纤越长拉得越宽，能分辨的脉冲越少，所以带宽 × 长度 ≈ 常数。单模光纤只有一条路径，这个积大得多。</p>
 </section>
 </div>
 
@@ -810,6 +883,154 @@ function lab13(){
 presets(13,'m',S13);
 $('mNew').addEventListener('click',()=>{mSeed++;Lab.draw(13);});
 Lab.add(13,lab13,{mWave:230,mSer:200});
+
+/* ================= Week 9–10 ================= */
+const S14=['aF0','aFs','aM'];
+const sincN=u=>Math.abs(u)<1e-9?1:Math.sin(Math.PI*u)/(Math.PI*u);
+function aliasF(f0,fs){const r=f0-fs*Math.round(f0/fs);return Math.abs(r);}
+function recH(mode,f,fs){if(mode==='ideal')return f<fs/2+1e-9?1:0;const s=Math.abs(sincN(f/fs));return mode==='zoh'?s:s*s;}
+function lab14(){
+  const f0=val('aF0'),fs=val('aFs'),mode=$('aM').value,T=1/fs;
+  $('aF0O').textContent=f0.toFixed(1)+' kHz';$('aFsO').textContent=fs.toFixed(1)+' kHz';pressP(14,'a',S14);
+  const fa=aliasF(f0,fs),edge=Math.abs(f0/fs*2-Math.round(f0/fs*2))<1e-6&&Math.round(f0/fs*2)%2===1;
+  /* ---- time domain ---- */
+  const [x,W,H]=fit($('aT'));const nS=W<460?12:20,tEnd=nS*T;
+  const a=axes(x,W,H,{x0:0,x1:tEnd,y0:-1.35,y1:1.35,xt:[0,tEnd/2,tEnd].map(v=>+v.toFixed(4)),xf:v=>(+v.toFixed(3))+' ms',yt:[-1,0,1],title:`蓝：原信号 ${f0} kHz　黑点：样本（每 ${fmt(T*1000,1)} µs）　橙：重建`,pl:34,pr:26});
+  x.save();x.beginPath();x.rect(a.pl,a.pt,W-a.pl-a.pr,H-a.pt-a.pb);x.clip();
+  plot(x,a.X,a.Y,t=>Math.cos(2*Math.PI*f0*t),0,tEnd,css('--blue'),1.8,Math.min(4000,Math.ceil(f0*tEnd*40)+200));
+  const smp=k=>Math.cos(2*Math.PI*f0*k*T);
+  x.strokeStyle=css('--amp');x.lineWidth=2.4;x.beginPath();
+  if(mode==='ideal'){x.stroke();const fr=edge?fs/2:fa;plot(x,a.X,a.Y,t=>Math.cos(2*Math.PI*fr*t),0,tEnd,css('--amp'),2.4,600);}
+  else if(mode==='zoh'){for(let k=0;k<=nS;k++){const v=smp(k);k?x.lineTo(a.X(k*T),a.Y(v)):x.moveTo(a.X(0),a.Y(v));x.lineTo(a.X(Math.min(tEnd,(k+1)*T)),a.Y(v));}x.stroke();}
+  else{for(let k=0;k<=nS;k++){const v=smp(k);k?x.lineTo(a.X(k*T),a.Y(v)):x.moveTo(a.X(0),a.Y(v));}x.stroke();}
+  x.fillStyle=css('--ink');for(let k=0;k<=nS;k++){x.beginPath();x.arc(a.X(k*T),a.Y(smp(k)),3.6,0,7);x.fill();}
+  x.restore();
+  /* ---- spectrum ---- */
+  const [y,W2,H2]=fit($('aS'));const fmax=Math.max(3*fs,f0*1.15),xt=[];for(let k=0;k<=3;k++)xt.push(k*fs);
+  const b=axes(y,W2,H2,{x0:0,x1:fmax,y0:0,y1:1.25,xt,xf:v=>v?((Math.round(v/fs)>1?Math.round(v/fs):'')+'f_s'):'0',yt:[0,0.5,1],title:'频谱（0 以上那一半）：竖线 = 样本里的频率，曲线 = 重建滤波器',pl:34,pr:14,xl:'f'});
+  y.fillStyle=css('--shade');y.fillRect(b.X(0),b.Y(1.25),b.X(fs/2)-b.X(0),b.Y(0)-b.Y(1.25));text(y,'f_s/2',b.X(fs/2)+3,b.Y(1.17),css('--muted'),11);
+  y.strokeStyle=css('--muted');y.setLineDash([4,4]);y.lineWidth=1;y.beginPath();y.moveTo(b.X(fs/2),b.Y(0));y.lineTo(b.X(fs/2),b.Y(1.25));y.stroke();y.setLineDash([]);
+  const cur=mode==='ideal'?(f=>f<=fs/2?1:0):(f=>recH(mode,f,fs));
+  if(mode==='ideal'){y.strokeStyle=css('--green');y.lineWidth=2;y.beginPath();y.moveTo(b.X(0),b.Y(1));y.lineTo(b.X(fs/2),b.Y(1));y.lineTo(b.X(fs/2),b.Y(0));y.lineTo(b.X(fmax),b.Y(0));y.stroke();}
+  else plot(y,b.X,b.Y,cur,0,fmax,css('--green'),2,600);
+  const lines=[];for(let k=0;k*fs-f0<=fmax;k++){for(const s of [-1,1]){const f=k*fs+s*f0;if(f>=0&&f<=fmax&&!lines.some(l=>Math.abs(l-f)<1e-9))lines.push(f);}}
+  lines.forEach(f=>{const orig=Math.abs(f-f0)<1e-9,g=cur(f),X=b.X(f);
+    y.strokeStyle=css(orig?'--blue':'--red');y.globalAlpha=0.3;y.lineWidth=3;y.beginPath();y.moveTo(X,b.Y(0));y.lineTo(X,b.Y(1));y.stroke();y.globalAlpha=1;
+    if(g>1e-4){y.lineWidth=3;y.beginPath();y.moveTo(X,b.Y(0));y.lineTo(X,b.Y(g));y.stroke();y.fillStyle=css(orig?'--blue':'--red');y.beginPath();y.arc(X,b.Y(g),4,0,7);y.fill();}
+    if(W2>420)text(y,(+f.toFixed(2))+'',X,b.Y(1)-6,css(orig?'--blue':'--red'),10,'center');});
+  /* ---- readouts ---- */
+  $('aNy').textContent=(fs/2).toFixed(2)+' kHz';$('aPer').textContent=fmt(fs/f0,2);
+  const ok=f0<fs/2-1e-9;
+  $('aHear').textContent=edge?`正好在 f_s/2：样本分不出相位，结果不确定`:ok?`${f0} kHz（没有混叠）`:`${(+fa.toFixed(3))} kHz（混叠！原来是 ${f0} kHz）`;
+  $('aHear').style.color=ok?css('--green'):css('--red');
+  const img=Math.min(...lines.filter(f=>Math.abs(f-f0)>1e-9&&f>0));
+  $('aImg').textContent=isFinite(img)?(+img.toFixed(3))+' kHz':'—';
+  const dB=v=>v>1e-12?(20*Math.log10(v)).toFixed(1)+' dB':'−∞ dB';
+  if(mode==='ideal')$('aAtt').textContent=ok?'0 dB / 全部去掉':'混叠：像落进了通带';
+  else $('aAtt').textContent=`${dB(cur(f0))} / ${isFinite(img)?dB(cur(img)):'—'}`;
+}
+presets(14,'a',S14);
+Lab.add(14,lab14,{aT:220,aS:200});
+
+const S15=['cX','cH','cN'];
+const XS={rect:n=>n>=3&&n<=6?1:0,step:n=>n>=3?1:0,imp:n=>n===3?1:0,alt:n=>n>=0?(n%2?-1:1):0};
+const HS={ma3:[1/3,1/3,1/3],ma5:[0.2,0.2,0.2,0.2,0.2],diff:[1,-1],iir:null};
+const frac=v=>{const m={'0.3333':'1/3','0.6667':'2/3','-0.3333':'−1/3','-0.6667':'−2/3'};const k=v.toFixed(4);return m[k]||(Math.abs(v-Math.round(v))<1e-9?String(Math.round(v)).replace('-','−'):(+v.toFixed(3)).toString().replace('-','−'));};
+function lab15(){
+  const xn=XS[$('cX').value],hk=$('cH').value,n=val('cN'),N=16,iir=hk==='iir';
+  $('cNO').textContent=n;pressP(15,'c',S15);
+  const h=iir?Array.from({length:N},(_,k)=>0.5*0.5**k):HS[hk];
+  const y=[];for(let m=0;m<N;m++){if(iir)y.push(0.5*(m?y[m-1]:0)+0.5*xn(m));else{let s=0;h.forEach((c,k)=>{s+=c*xn(m-k);});y.push(s);}}
+  /* top: x[k] and h[n-k] */
+  const [x,W,H]=fit($('cK'));const ks=[-2,N-1];
+  const lo=$('cX').value==='alt'||hk==='diff'?-1.2:-0.15;
+  const a=axes(x,W,H,{x0:ks[0]-0.6,x1:ks[1]+0.6,y0:lo,y1:1.35,xt:[0,3,6,9,12,15],yt:lo<0?[-1,0,1]:[0,0.5,1],title:`蓝：x[k]　橙：h[${n} − k]（翻转后右端对齐 k = ${n}）`,pl:34,pr:10,xl:'k'});
+  const stem=(k,v,col,dx,w)=>{const X=a.X(k)+dx;x.strokeStyle=col;x.lineWidth=w;x.beginPath();x.moveTo(X,a.Y(0));x.lineTo(X,a.Y(v));x.stroke();x.fillStyle=col;x.beginPath();x.arc(X,a.Y(v),3.6,0,7);x.fill();};
+  for(let k=ks[0];k<=ks[1];k++){const v=xn(k);if(v)stem(k,v,css('--blue'),-3,2);}
+  const terms=[];
+  for(let k=ks[0];k<=ks[1];k++){const j=n-k;if(j>=0&&j<h.length&&(!iir||j<10)){const c=h[j];stem(k,c,css('--amp'),3,2);const xv=xn(k);if(xv&&c){x.strokeStyle=css('--red');x.lineWidth=2;x.beginPath();x.arc(a.X(k),a.Y(Math.max(xv,c)>0?Math.max(xv,c):Math.min(xv,c)),9,0,7);x.stroke();}
+    if(!iir&&k>=0)terms.push(`${frac(c)}·x[${k}]`);}}
+  /* output */
+  const [g,W2,H2]=fit($('cY'));const ylo=Math.min(-0.1,...y)<-0.1?-1.1:-0.1;
+  const b=axes(g,W2,H2,{x0:-0.6,x1:N-0.4,y0:ylo,y1:1.2,xt:[0,5,10,15],yt:ylo<-0.5?[-1,0,1]:[0,0.5,1],title:'输出 y[n]：灰色是还没算到的',pl:34,pr:8,xl:'n'});
+  for(let m=0;m<N;m++){const X=b.X(m),c=m<=n?css('--green'):css('--grid');g.strokeStyle=c;g.lineWidth=2;g.beginPath();g.moveTo(X,b.Y(0));g.lineTo(X,b.Y(y[m]));g.stroke();g.fillStyle=c;g.beginPath();g.arc(X,b.Y(y[m]),m===n?5:3.4,0,7);g.fill();}
+  /* frequency response */
+  const [f,W3,H3]=fit($('cF'));const Hm=w=>{if(iir){const re=1-0.5*Math.cos(w),im=0.5*Math.sin(w);return 0.5/Math.hypot(re,im);}let re=0,im=0;h.forEach((c,k)=>{re+=c*Math.cos(w*k);im-=c*Math.sin(w*k);});return Math.hypot(re,im);};
+  const ymax=hk==='diff'?2.2:1.1;
+  const c=axes(f,W3,H3,{x0:0,x1:Math.PI,y0:0,y1:ymax,xt:[0,Math.PI/2,Math.PI],xf:v=>['0','π/2','π'][Math.round(v/(Math.PI/2))],yt:hk==='diff'?[0,1,2]:[0,0.5,1],title:'|H(e^jω)|：0 = 直流，π = 最高频（f_s/2）',pl:30,pr:10,xl:'ω'});
+  plot(f,c.X,c.Y,Hm,0,Math.PI,css('--purple'),2.4,300);
+  /* readouts */
+  if(iir)$('cEq').textContent=`y[${n}] = 0.5·y[${n-1}] + 0.5·x[${n}] = 0.5·${fmt(n?y[n-1]:0,3)} + 0.5·${xn(n)}`;
+  else $('cEq').textContent=`y[${n}] = `+(terms.length?terms.join(' + ').replace(/\+ −/g,'− '):'0');
+  $('cYv').textContent=frac(y[n]);
+  $('cTy').textContent=iir?'IIR：无限长（0.5, 0.25, 0.125, …）':`FIR：${h.length} 点`;
+  const Lx=$('cX').value==='rect'?4:$('cX').value==='imp'?1:Infinity;
+  $('cLen').textContent=iir||!isFinite(Lx)?(iir?'无限长（一直衰减）':'输入本身无限长'):`${Lx} + ${h.length} − 1 = ${Lx+h.length-1} 点`;
+  $('cG').textContent=`${fmt(Hm(0),3)} / ${fmt(Hm(Math.PI),3)}`;
+}
+presets(15,'c',S15);
+let cTimer=null;
+$('cPlay').addEventListener('click',()=>{if(cTimer){clearInterval(cTimer);cTimer=null;$('cPlay').textContent='▶ 从头播放';return;}
+  $('cN').value=0;Lab.draw(15);$('cPlay').textContent='■ 停';cTimer=setInterval(()=>{const v=val('cN');if(v>=15){clearInterval(cTimer);cTimer=null;$('cPlay').textContent='▶ 从头播放';return;}$('cN').value=v+1;Lab.draw(15);},900);});
+Lab.add(15,lab15,{cK:190,cY:180,cF:180});
+
+const S16=['lM','lF','lD','lP','lS'];
+const MED={tp:{n:'双绞线',c:'--blue',a:f=>20*Math.sqrt(f)},rg58:{n:'RG-58',c:'--amp',a:f=>1000*(0.01316*Math.sqrt(f)+2.84e-4*f)},rg6:{n:'RG-6',c:'--purple',a:f=>1000*0.0063*Math.sqrt(f)},mmf:{n:'多模光纤',c:'--accent',a:()=>1},smf:{n:'单模光纤',c:'--green',a:()=>0.3}};
+const fmtKm=d=>d>=1?(+d.toPrecision(3))+' km':(+(d*1000).toPrecision(3))+' m';
+function lab16(){
+  const m=$('lM').value,f=val('lF'),d=val('lD'),P=val('lP'),S=val('lS');
+  $('lFO').textContent=f+' MHz';$('lDO').textContent=fmtKm(d);$('lPO').textContent=P+' dBm';$('lSO').textContent=S+' dBm';pressP(16,'l',S16);
+  const [x,W,H]=fit($('lC'));const lx0=-2,lx1=Math.log10(300);
+  const a=axes(x,W,H,{x0:lx0,x1:lx1,y0:-80,y1:Math.max(10,P+5),xt:[-2,-1,0,1,2],xf:v=>['10 m','100 m','1 km','10 km','100 km'][v+2],yt:[-80,-60,-40,-20,0],yf:v=>v+'',title:`接收功率 (dBm)，信号频率 ${f} MHz；横轴是对数，所以「dB 正比于距离」画出来是往下弯的曲线`,pl:38,pr:12});
+  x.strokeStyle=css('--red');x.setLineDash([5,4]);x.lineWidth=1.3;x.beginPath();x.moveTo(a.pl,a.Y(S));x.lineTo(W-a.pr,a.Y(S));x.stroke();x.setLineDash([]);text(x,'灵敏度',W-a.pr-4,a.Y(S)-5,css('--red'),11,'right');
+  x.save();x.beginPath();x.rect(a.pl,a.pt,W-a.pl-a.pr,H-a.pt-a.pb);x.clip();
+  Object.entries(MED).forEach(([k,o])=>{const al=o.a(f);plot(x,a.X,a.Y,u=>P-al*10**u,lx0,lx1,css(o.c),k===m?3:1.3,300);});
+  x.restore();
+  let ly=a.Y(-48);Object.entries(MED).forEach(([k,o])=>{text(x,(k===m?'● ':'')+o.n,a.pl+8,ly+ (W<460?0:0),css(o.c),11);ly+=14;});
+  const al=MED[m].a(f),L=al*d,Pr=P-L,dmax=(P-S)/al;
+  if(Math.log10(d)>=lx0&&Math.log10(d)<=lx1){x.fillStyle=css(MED[m].c);x.beginPath();x.arc(a.X(Math.log10(d)),a.Y(Math.max(-80,Pr)),6,0,7);x.fill();}
+  $('lA').textContent=`${fmt(al,3)} dB/km（${fmt(al/1000,4)} dB/m）`;$('lL').textContent=fmt(L,3)+' dB';$('lR').textContent=fmt(Pr,3)+' dBm';
+  $('lMg').textContent=(Pr-S>=0?'+':'')+fmt(Pr-S,3)+' dB';$('lMg').style.color=Pr>=S?css('--green'):css('--red');
+  $('lMax').textContent=dmax>0?fmtKm(dmax):'—';
+}
+presets(16,'l',S16);
+Lab.add(16,lab16,{lC:250});
+
+const S17=['oN1','oN2','oT','oB','oL'];
+function lab17(){
+  const n1=val('oN1'),n2=val('oN2'),th=val('oT'),BD=val('oB'),Lk=val('oL');
+  $('oN1O').textContent=n1.toFixed(3);$('oN2O').textContent=n2.toFixed(3);$('oTO').textContent=th+'°';$('oBO').textContent=BD+' MHz·km';$('oLO').textContent=fmtKm(Lk);pressP(17,'o',S17);
+  const deg=r=>r*180/Math.PI,rad=d=>d*Math.PI/180,ok=n2<n1;
+  const tc=ok?deg(Math.asin(n2/n1)):NaN,NA=ok?Math.sqrt(n1*n1-n2*n2):0,acc=NA>=1?90:deg(Math.asin(NA));
+  const th1=Math.asin(Math.sin(rad(th))/n1),inc=90-deg(th1),guided=ok&&inc>=tc-1e-9;
+  /* drawing: core half-height R in px, x scale chosen so bounce spacing visible */
+  const [x,W,H]=fit($('oC'));const x0=Math.min(150,W*0.25),R=42,cy=H/2+4,L=W-x0-10;
+  x.fillStyle=css('--shade');x.fillRect(x0,cy-R-22,L,22);x.fillRect(x0,cy+R,L,22);
+  x.fillStyle=css('--fillB');x.fillRect(x0,cy-R,L,2*R);
+  text(x,`包层 n₂ = ${n2.toFixed(3)}`,x0+L-6,cy-R-7,css('--muted'),11,'right');text(x,`纤芯 n₁ = ${n1.toFixed(3)}`,x0+L-6,cy+R-6,css('--muted'),11,'right');
+  x.strokeStyle=css('--grid');x.setLineDash([3,4]);x.beginPath();x.moveTo(10,cy);x.lineTo(W-10,cy);x.stroke();x.setLineDash([]);
+  /* acceptance cone */
+  if(ok){const ca=rad(Math.min(acc,80)),Lc=x0-12;x.fillStyle=css('--green');x.globalAlpha=0.12;x.beginPath();x.moveTo(x0,cy);x.lineTo(x0-Lc,cy-Lc*Math.tan(ca));x.lineTo(x0-Lc,cy+Lc*Math.tan(ca));x.closePath();x.fill();x.globalAlpha=1;
+    text(x,`接收锥 ±${acc.toFixed(1)}°`,6,Math.max(14,cy-Math.min(H/2-8,Lc*Math.tan(ca))-6),css('--green'),11);}
+  const col=css(guided?'--green':'--red'),kx=12,E=R/kx;   /* E = vertical exaggeration */
+  const sy=u=>cy-u*R;x.strokeStyle=col;x.lineWidth=2.4;x.beginPath();
+  const Lin=x0-12,dIn=Math.min(H/2-6,Lin*Math.tan(rad(th))*E);x.moveTo(x0-Lin,cy+dIn);x.lineTo(x0,cy);
+  let px=x0,u=0,s=1,esc=null;const xEnd=x0+L,t1=Math.tan(th1);
+  if(t1<1e-6)x.lineTo(xEnd,cy);
+  else while(px<xEnd){const run=(1-s*u)/t1*kx,nx=Math.min(xEnd,px+run),nu=u+s*t1*(nx-px)/kx;x.lineTo(nx,sy(nu));px=nx;u=nu;
+    if(px>=xEnd-1e-6)break;if(!guided){esc=[px,sy(u),s];break;}s=-s;}
+  x.stroke();
+  if(esc){const [ex,ey,sg]=esc,dx=28,dy=Math.min(26,dx*t1*E);x.setLineDash([5,4]);x.beginPath();x.moveTo(ex,ey);x.lineTo(ex+dx,ey-sg*dy);x.stroke();x.setLineDash([]);
+    text(x,'漏出包层',Math.min(W-60,ex+dx+4),ey-sg*dy+4,css('--red'),11);}
+  text(x,`纵向放大约 ${E.toFixed(1)} 倍`,x0+4,H-6,css('--muted'),10);
+  $('oTc').textContent=ok?tc.toFixed(2)+'°':'—（n₂ ≥ n₁）';
+  $('oNA').textContent=ok?`${NA.toFixed(3)} / ${acc.toFixed(1)}°`:'—';
+  $('oIn').textContent=`${deg(th1).toFixed(2)}° / ${inc.toFixed(2)}°`;
+  $('oRes').textContent=!ok?'包层不比纤芯「稀」，导不住光':guided?`导引：${inc.toFixed(1)}° ≥ θc，全反射`:`漏出：${inc.toFixed(1)}° 小于 θc`;$('oRes').style.color=guided?css('--green'):css('--red');
+  $('oBW').textContent=SI(BD/Lk*1e6,'Hz');
+}
+presets(17,'o',S17);
+Lab.add(17,lab17,{oC:200});
 Lab.start();
 </script>
 </body></html>
