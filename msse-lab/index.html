@@ -1,7 +1,7 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Python 与系统工程实验室</title>
-<meta name="description" content="MSSE 的十二个实验：切片的边界模型、Python 2 与 3 的除法逐步求值、列表推导式展开成循环、在浏览器里逐行执行真 Python（看变量、别名、异常、类与 self）、Vee 模型的验证与确认、33 个新手常见误区的真实报错，以及 SysML 部分的需求体检、需求图七种关系练习和胰岛素泵结构化规格，看一段代码卡在分词、编译还是运行哪一步，以及 SysML 结构建模的模块拆分（耦合与内聚）和 BDD 五种连线练习。讲义里的笔误都标出来了。">
-<meta property="og:type" content="website"><meta property="og:site_name" content="EEE 互动学习页"><meta property="og:title" content="Python 与系统工程实验室"><meta property="og:description" content="MSSE 的十二个实验：切片的边界模型、Python 2 与 3 的除法逐步求值、列表推导式展开成循环、在浏览器里逐行执行真 Python（看变量、别名、异常、类与 self）、Vee 模型的验证与确认、33 个新手常见误区的真实报错，以及 SysML 部分的需求体检、需求图七种关系练习和胰岛素泵结构化规格，看一段代码卡在分词、编译还是运行哪一步，以及 SysML 结构建模的模块拆分（耦合与内聚）和 BDD 五种连线练习。讲义里的笔误都标出来了。"><meta property="og:url" content="https://114514ch-en.github.io/eee-interactive/msse-lab/">
+<meta name="description" content="MSSE 的十四个实验：切片的边界模型、Python 2 与 3 的除法逐步求值、列表推导式展开成循环、在浏览器里逐行执行真 Python（看变量、别名、异常、类与 self）、Vee 模型的验证与确认、33 个新手常见误区的真实报错，以及 SysML 部分的需求体检、需求图七种关系练习和胰岛素泵结构化规格，看一段代码卡在分词、编译还是运行哪一步，SysML 结构建模的模块拆分（耦合与内聚）和 BDD 五种连线练习，以及行为建模的活动图令牌游戏和水壶状态机。讲义里的笔误都标出来了。">
+<meta property="og:type" content="website"><meta property="og:site_name" content="EEE 互动学习页"><meta property="og:title" content="Python 与系统工程实验室"><meta property="og:description" content="MSSE 的十四个实验：切片的边界模型、Python 2 与 3 的除法逐步求值、列表推导式展开成循环、在浏览器里逐行执行真 Python（看变量、别名、异常、类与 self）、Vee 模型的验证与确认、33 个新手常见误区的真实报错，以及 SysML 部分的需求体检、需求图七种关系练习和胰岛素泵结构化规格，看一段代码卡在分词、编译还是运行哪一步，SysML 结构建模的模块拆分（耦合与内聚）和 BDD 五种连线练习，以及行为建模的活动图令牌游戏和水壶状态机。讲义里的笔误都标出来了。"><meta property="og:url" content="https://114514ch-en.github.io/eee-interactive/msse-lab/">
 <meta name="theme-color" content="#f3f5f2" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0f1513" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -58,8 +58,8 @@ textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 <header>
   <div class="tag">MULTIDISCIPLINARY SYSTEMS AND SOFTWARE ENGINEERING · PYTHON · SYSML</div>
   <h1>Python 与系统工程实验室</h1>
-  <p>对应 MSSE 的 Python 三讲（Basics 1 / 2 / 3）、课程概览里的系统开发流程、Week 8 的 SysML 需求（Lecture 7b，实验 7–9）和 Week 9 的结构建模（Lecture 8，实验 11–12）。实验 1–3、5–9、11–12 纯网页即时运行；实验 10 和实验 4 一样在浏览器里跑真 Python，看代码卡在分词、编译还是运行；实验 4 会在浏览器里加载一个真正的 Python 3（Pyodide，第一次约 10 MB），逐行执行讲义里的例子，包括类、self 和继承。讲义有不少 Python 2 写法和笔误，遇到的地方都在注释里标出来了。</p>
-  <nav><a href="../">← 所有互动页</a><a href="#lab1">实验 1 索引与切片</a><a href="#lab2">实验 2 除法与类型</a><a href="#lab3">实验 3 列表推导式</a><a href="#lab4">实验 4 逐行执行 Python</a><a href="#lab5">实验 5 Vee 模型</a><a href="#lab6">实验 6 常见误区</a><a href="#lab7">实验 7 需求体检</a><a href="#lab8">实验 8 需求关系</a><a href="#lab9">实验 9 胰岛素泵规格</a><a href="#lab10">实验 10 编译还是运行</a><a href="#lab11">实验 11 耦合与内聚</a><a href="#lab12">实验 12 BDD 连线</a></nav>
+  <p>对应 MSSE 的 Python 三讲（Basics 1 / 2 / 3）、课程概览里的系统开发流程、Week 8 的 SysML 需求（Lecture 7b，实验 7–9）、Week 9 的结构建模（Lecture 8，实验 11–12）和 Week 10 的行为建模（Lecture 9，实验 13–14）。实验 1–3、5–9、11–14 纯网页即时运行；实验 10 和实验 4 一样在浏览器里跑真 Python，看代码卡在分词、编译还是运行；实验 4 会在浏览器里加载一个真正的 Python 3（Pyodide，第一次约 10 MB），逐行执行讲义里的例子，包括类、self 和继承。讲义有不少 Python 2 写法和笔误，遇到的地方都在注释里标出来了。</p>
+  <nav><a href="../">← 所有互动页</a><a href="#lab1">实验 1 索引与切片</a><a href="#lab2">实验 2 除法与类型</a><a href="#lab3">实验 3 列表推导式</a><a href="#lab4">实验 4 逐行执行 Python</a><a href="#lab5">实验 5 Vee 模型</a><a href="#lab6">实验 6 常见误区</a><a href="#lab7">实验 7 需求体检</a><a href="#lab8">实验 8 需求关系</a><a href="#lab9">实验 9 胰岛素泵规格</a><a href="#lab10">实验 10 编译还是运行</a><a href="#lab11">实验 11 耦合与内聚</a><a href="#lab12">实验 12 BDD 连线</a><a href="#lab13">实验 13 活动图令牌</a><a href="#lab14">实验 14 状态机</a></nav>
 </header>
 
 <section class="panel" id="lab1">
@@ -232,6 +232,32 @@ textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   <div class="info" id="bdAns" aria-live="polite"></div>
   <div class="read"><div><small>已答 / 全对</small><b id="bdScore" style="font-size:15px"></b></div><div><small>出处</small><b id="bdSrc" style="font-size:15px"></b></div></div>
   <p class="note"><strong>区分口诀：</strong>「拆掉整体，部件跟着没了」→ 组合 ◆（车和它的四个轮子位置、相机和它的安装组件）；「部件还可能属于别的东西」→ 共享 ◇（线束同时连着几个子系统）；「只是用到、连着，不是组成部分」→ 引用（插头连插座、讲义第 29 页的机械和电气连接器）；「A 是一种 B」→ 泛化 △ 在 B；「A 的规格或实现靠 B，B 改了 A 可能要改」→ 依赖 A ⇢ B。讲义第 28 页的注释也说：在 SysML 里白菱形和没有菱形含义相同，靠 profile 加约束才区分，所以考试里能说清「共享 = 部件可以被别的整体共用」就够了。</p>
+</section>
+
+<section class="panel" id="lab13">
+  <div class="tag">实验 13 · Lecture 9 Behaviour · Activity diagram: tokens, fork / join, decision / merge（第 11–15 页）</div>
+  <h2>活动图的令牌游戏：智能水壶烧水，看令牌怎么走</h2>
+  <p class="lead">活动图的意思就是令牌（token）在图上流动：一个动作拿到输入令牌才执行，执行完把令牌交给下一个节点。选一个开始方式、设好水够不够，按「下一步」一格一格走。重点看四种节点：<strong>merge</strong>（菱形，多进一出）来一个放一个，不等别人；<strong>decision</strong>（菱形，一进多出）按条件只走一条路；<strong>fork</strong>（粗横线，一进多出）把令牌复制到每一条路，并行执行；<strong>join</strong>（粗横线，多进一出）要等每条输入都到齐才放行。</p>
+  <div class="btns" role="group" aria-label="开始方式" id="tkStart"></div>
+  <div class="btns" role="group" aria-label="水够不够" id="tkWater"></div>
+  <div class="btns" role="group" aria-label="控制"><button id="tkStep">下一步 ▶</button><button id="tkPlay">自动播放</button><button id="tkReset">重来</button></div>
+  <div><canvas id="tkc" height="400" aria-label="智能水壶烧水的活动图和令牌位置"></canvas></div>
+  <div class="read"><div><small>第几步</small><b id="tkN"></b></div><div><small>活动中的令牌</small><b id="tkT"></b></div><div><small>状态</small><b id="tkS" style="font-size:15px"></b></div></div>
+  <p class="status" id="tkMsg" aria-live="polite"></p>
+  <p class="note"><strong>三个值得试的情况：</strong>① 「按键和 App 同时」：merge 不会合并两个令牌，「检查水位」执行两次，后面就烧了两遍水。要「两路都到了才继续」得用 join，要「只响应第一个」得另加逻辑。② 「水不够」：令牌走到 flow final ⊗ 只是这一条路结束；③ 正常烧水：join 先收到「通知 App」那一路，要等「加热」那一路也到才放行；令牌一到 activity final ◉，整个活动结束，其他令牌全部作废。图是本页为了演示画的，不是讲义原图。</p>
+</section>
+
+<section class="panel" id="lab14">
+  <div class="tag">实验 14 · Lecture 9 Behaviour · State machine: states, events, guards, entry / exit（第 27–28 页）</div>
+  <h2>智能水壶的状态机：同一个事件，在不同状态下结果不同</h2>
+  <p class="lead">状态机描述系统<strong>收到事件时怎么反应</strong>。点下面的事件按钮，看水壶从当前状态转到哪里；有些事件在某些状态下没有对应的转换，就被忽略。转换的写法是 <code>事件 [守卫条件] / 动作</code>。每次转换按固定顺序执行：先做旧状态的 <code>exit</code>，再做转换上的动作，最后做新状态的 <code>entry</code>。</p>
+  <div class="btns" role="group" aria-label="事件" id="smEv"></div>
+  <div class="btns" role="group" aria-label="条件" id="smCond"></div>
+  <div><canvas id="smc" height="360" aria-label="智能水壶状态机，当前状态高亮"></canvas></div>
+  <div class="info" id="smLegend" style="font-size:13px"></div>
+  <div class="read"><div><small>当前状态</small><b id="smCur"></b></div><div><small>上一个事件</small><b id="smLast" style="font-size:15px"></b></div></div>
+  <div class="info" id="smLog" aria-live="polite"></div>
+  <p class="note"><strong>为什么用状态机：</strong>水壶这种实时系统几乎不处理数据，主要是「按一下 → 做一件事」，而且同一个按键在不同状态下意思不同（加热时按 Stop 是停，待机时按 Stop 什么也不做）。讲义第 27 页：只有能列出有限个状态、事件引起状态转换的那部分行为才用状态机。图是本页为了演示画的，状态和事件按笔记里的水壶需求设定。</p>
 </section>
 
 </div>
@@ -1043,6 +1069,137 @@ $('bdList').querySelectorAll('[data-bd]').forEach(b=>b.addEventListener('click',
 $('bdK').querySelectorAll('[data-bk]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.bk,o=bdPick[bdI]||{};const keep=o.d&&bdDirs(k).some(z=>z[0]===o.d);bdPick[bdI]={k,d:keep?o.d:(k==='ref'?'-':undefined)};Lab.draw(12);}));
 {const q=new URLSearchParams(location.search).get('b');if(q&&+q>=1&&+q<=BDQ.length)bdI=+q-1;}
 Lab.add(12,lab12,{bdc:210});
+
+/* ---------- Lab 13: activity diagram token game ---------- */
+const TKN={ /* id:[x,y,kind,label] in fractions */
+ e1:[.12,.10,'evt','按键 Start'], e2:[.12,.30,'evt','App 开始指令'], m:[.31,.20,'dia','merge'], a1:[.50,.20,'act','检查水位'],
+ d:[.69,.20,'dia','decision'], al:[.88,.36,'act','提示加水'], ff:[.88,.54,'ffin',''], f:[.62,.44,'bar','fork'],
+ a2:[.40,.62,'act','加热到目标温度'], a3:[.80,.70,'act','通知 App：加热中'], j:[.62,.84,'bar','join'], a4:[.36,.94,'act','蜂鸣并断电'], fin:[.12,.94,'afin','']};
+const TKE=[['e1','m'],['e2','m'],['m','a1'],['a1','d'],['d','al','[水 < 0.3 L]'],['al','ff'],['d','f','[水 ≥ 0.3 L]'],['f','a2'],['f','a3'],['a2','j'],['a3','j'],['j','a4'],['a4','fin']];
+const TKSTART=[['按键','e1'],['App','e2'],['按键和 App 同时','both']];
+let tkMode='e1',tkWaterOK=true,tk=null,tkTimer=null;
+$('tkStart').innerHTML=TKSTART.map(([l,k])=>`<button data-ts="${k}">开始方式：${esc(l)}</button>`).join('');
+$('tkWater').innerHTML='<button data-tw="1">水够（≥ 0.3 L）</button><button data-tw="0">水不够</button>';
+function tkInit(){tk={n:0,tokens:(tkMode==='both'?['e1','e2']:[tkMode]).map(p=>({at:p,dur:0})),joinIn:{},done:false,log:[],a1runs:0,a2dur:0};tk.log.push(tkMode==='both'?'两个接受事件动作同时收到事件，各放出一个令牌。':'接受事件动作收到「'+(tkMode==='e1'?'按键 Start':'App 开始指令')+'」，放出一个令牌。');}
+function tkStep(){
+  if(!tk||tk.done)return;tk.n++;const msgs=[],next=[];
+  const add=(at,why)=>{next.push({at,dur:at==='a2'?2:0});if(why)msgs.push(why);};
+  for(const t of tk.tokens){
+    if(t.dur>0){next.push({at:t.at,dur:t.dur-1});msgs.push('「加热到目标温度」还在执行，令牌留在动作里。');continue;}
+    const p=t.at;
+    if(p==='e1'||p==='e2')add('m','令牌到达 merge。');
+    else if(p==='m'){add('a1','merge 来一个放一个：令牌直接进入「检查水位」，不等别的令牌。');}
+    else if(p==='a1'){tk.a1runs++;add('d','「检查水位」执行完（第 '+tk.a1runs+' 次），令牌到 decision。');}
+    else if(p==='d'){if(tkWaterOK)add('f','decision 看守卫：[水 ≥ 0.3 L] 成立，只走这一条路，到 fork。');else add('al','decision 看守卫：[水 < 0.3 L] 成立，走提示加水这条路。');}
+    else if(p==='al')add('ff','「提示加水」执行完，令牌到 flow final。');
+    else if(p==='ff'){msgs.push('flow final ⊗ 吃掉这个令牌：只结束这一条路，活动里还有别的令牌就继续。');}
+    else if(p==='f'){add('a2');add('a3');msgs.push('fork 把一个令牌复制成两个，「加热」和「通知 App」同时开始。');}
+    else if(p==='a2'){tk.joinIn.a2=(tk.joinIn.a2||0)+1;msgs.push('「加热」完成，令牌在 join 的左输入上等。');}
+    else if(p==='a3'){tk.joinIn.a3=(tk.joinIn.a3||0)+1;msgs.push('「通知 App」完成，令牌在 join 的右输入上等。');}
+    else if(p==='a4')add('fin','「蜂鸣并断电」完成，令牌到 activity final。');
+    else if(p==='fin'){}
+  }
+  while((tk.joinIn.a2||0)>0&&(tk.joinIn.a3||0)>0){tk.joinIn.a2--;tk.joinIn.a3--;next.push({at:'a4',dur:0});msgs.push('join 的两条输入都到齐了，合成一个令牌放行到「蜂鸣并断电」。');}
+  if((tk.joinIn.a2||0)+(tk.joinIn.a3||0)>0&&!msgs.some(s=>s.includes('到齐')))msgs.push('join 还在等另一条输入。');
+  if(next.some(t=>t.at==='fin')){const rest=next.filter(t=>t.at!=='fin').length+(tk.joinIn.a2||0)+(tk.joinIn.a3||0);tk.tokens=[];tk.finAt=true;tk.done=true;tk.joinIn={};msgs.push('令牌到达 activity final ◉：整个活动结束'+(rest?'，还在路上的 '+rest+' 个令牌全部作废。':'。'));}
+  else{tk.tokens=next;if(!next.length&&!(tk.joinIn.a2||tk.joinIn.a3)){tk.done=true;msgs.push('活动里没有令牌了：活动结束（这次是从 flow final 结束的，水壶没有加热）。');}}
+  tk.log.push(...[...new Set(msgs)]);
+}
+function tkPos(id,W,H){const n=TKN[id];return [n[0]*W,n[1]*H];}
+function lab13(){
+  if(!tk)tkInit();
+  pressGroup('#tkStart [data-ts]',b=>b.dataset.ts===tkMode);pressGroup('#tkWater [data-tw]',b=>(b.dataset.tw==='1')===tkWaterOK);
+  const [x,W,H]=fit($('tkc')),nar=W<480,bw=nar?78:120,bh=nar?36:34,fs=nar?11:12,f=css('--body');
+  x.strokeStyle=css('--line');x.lineWidth=1.2;x.strokeRect(2,2,W-4,H-4);text(x,'act [Activity] 烧水',8,16,css('--muted'),11);
+  const edgePt=(id,tx,ty)=>{const [cx,cy]=tkPos(id,W,H),k=TKN[id][2];let hw=k==='act'||k==='evt'?bw/2:k==='bar'?(nar?44:60):k==='dia'?11:9,hh=k==='act'||k==='evt'?bh/2:k==='bar'?4:k==='dia'?11:9;
+    const dx=tx-cx,dy=ty-cy;const s=Math.min(dx?hw/Math.abs(dx):1e9,dy?hh/Math.abs(dy):1e9);return [cx+dx*s,cy+dy*s];};
+  TKE.forEach(([a,b,g])=>{const [ax,ay]=tkPos(a,W,H),[bx,by]=tkPos(b,W,H);const [sx,sy]=edgePt(a,bx,by),[ex,ey]=edgePt(b,ax,ay);
+    x.strokeStyle=css('--muted');x.lineWidth=1.3;x.setLineDash([5,4]);x.beginPath();x.moveTo(sx,sy);x.lineTo(ex,ey);x.stroke();x.setLineDash([]);
+    const an=Math.atan2(ey-sy,ex-sx);x.fillStyle=css('--muted');x.beginPath();x.moveTo(ex,ey);x.lineTo(ex-7*Math.cos(an-.4),ey-7*Math.sin(an-.4));x.lineTo(ex-7*Math.cos(an+.4),ey-7*Math.sin(an+.4));x.fill();
+    if(g){const mx=(sx+ex)/2,my=(sy+ey)/2;text(x,g,mx+(b==='al'?6:-4),my+(b==='al'?-4:2),css('--accent'),nar?10:11,b==='al'?'left':'right');}});
+  const cw=(s,max)=>{x.font=`${fs}px ${f}`;const L=[];let c='';for(const ch of s){if(x.measureText(c+ch).width>max&&c){L.push(c);c=ch;}else c+=ch;}if(c)L.push(c);return L;};
+  Object.entries(TKN).forEach(([id,[fx,fy,k,lab]])=>{const cx=fx*W,cy=fy*H;x.lineWidth=1.5;x.strokeStyle=css('--ink');x.fillStyle=css('--panel');
+    if(k==='act'){x.beginPath();x.roundRect(cx-bw/2,cy-bh/2,bw,bh,9);x.fill();x.stroke();}
+    else if(k==='evt'){x.beginPath();x.moveTo(cx-bw/2,cy-bh/2);x.lineTo(cx+bw/2,cy-bh/2);x.lineTo(cx+bw/2,cy+bh/2);x.lineTo(cx-bw/2,cy+bh/2);x.lineTo(cx-bw/2+10,cy);x.closePath();x.fill();x.stroke();}
+    else if(k==='dia'){x.beginPath();x.moveTo(cx,cy-11);x.lineTo(cx+11,cy);x.lineTo(cx,cy+11);x.lineTo(cx-11,cy);x.closePath();x.fill();x.stroke();text(x,lab,cx,cy-15,css('--muted'),10,'center');}
+    else if(k==='bar'){const hw=nar?44:60;x.fillStyle=css('--ink');x.fillRect(cx-hw,cy-3,2*hw,6);text(x,lab,cx+hw+6,cy+4,css('--muted'),10);}
+    else if(k==='ffin'){x.beginPath();x.arc(cx,cy,9,0,7);x.fill();x.stroke();x.beginPath();x.moveTo(cx-6,cy-6);x.lineTo(cx+6,cy+6);x.moveTo(cx+6,cy-6);x.lineTo(cx-6,cy+6);x.stroke();text(x,'flow final',cx,cy+22,css('--muted'),10,'center');}
+    else if(k==='afin'){x.beginPath();x.arc(cx,cy,10,0,7);x.fill();x.stroke();x.fillStyle=css('--ink');x.beginPath();x.arc(cx,cy,5.5,0,7);x.fill();text(x,'activity final',cx,cy-16,css('--muted'),10,'center');}
+    if(k==='act'||k==='evt'){const L=cw(lab,bw-(k==='evt'?18:10));L.forEach((l,i)=>text(x,l,cx+(k==='evt'?4:0),cy+4+(i-(L.length-1)/2)*(fs+2),css('--ink'),fs,'center'));}});
+  /* tokens */
+  const tokAt={};(tk.tokens||[]).forEach(t=>{tokAt[t.at]=(tokAt[t.at]||0)+1;});
+  const dot=(px,py,n)=>{for(let i=0;i<n;i++){x.fillStyle=css('--red');x.beginPath();x.arc(px+i*12-(n-1)*6,py,6,0,7);x.fill();x.strokeStyle=css('--panel');x.lineWidth=1.5;x.stroke();}};
+  Object.entries(tokAt).forEach(([id,n])=>{const [cx,cy]=tkPos(id,W,H),k=TKN[id][2];dot(cx,cy-(k==='act'||k==='evt'?bh/2+8:16),n);});
+  const [jx,jy]=tkPos('j',W,H),hw=nar?44:60;if(tk.joinIn.a2)dot(jx-hw/2,jy-12,tk.joinIn.a2);if(tk.joinIn.a3)dot(jx+hw/2,jy-12,tk.joinIn.a3);
+  if(tk.finAt){const [fx,fy]=tkPos('fin',W,H);x.strokeStyle=css('--red');x.lineWidth=2.5;x.beginPath();x.arc(fx,fy,15,0,7);x.stroke();}
+  $('tkN').textContent=tk.n;$('tkT').textContent=(tk.tokens||[]).length+(tk.joinIn.a2||0)+(tk.joinIn.a3||0);
+  $('tkS').textContent=tk.done?'活动结束':'进行中';$('tkS').style.color=tk.done?css('--green'):'';
+  $('tkMsg').textContent=tk.log.slice(-3).join(' ');
+  $('tkStep').disabled=tk.done;
+}
+const tkStop=()=>{if(tkTimer){clearInterval(tkTimer);tkTimer=null;$('tkPlay').textContent='自动播放';}};
+$('tkStep').addEventListener('click',()=>{tkStop();tkStep();Lab.draw(13);});
+$('tkReset').addEventListener('click',()=>{tkStop();tkInit();Lab.draw(13);});
+$('tkPlay').addEventListener('click',()=>{if(tkTimer){tkStop();return;}if(tk.done)tkInit();$('tkPlay').textContent='暂停';tkTimer=setInterval(()=>{tkStep();Lab.draw(13);if(tk.done)tkStop();},1100);});
+$('tkStart').querySelectorAll('[data-ts]').forEach(b=>b.addEventListener('click',()=>{tkStop();tkMode=b.dataset.ts;tkInit();Lab.draw(13);}));
+$('tkWater').querySelectorAll('[data-tw]').forEach(b=>b.addEventListener('click',()=>{tkStop();tkWaterOK=b.dataset.tw==='1';tkInit();Lab.draw(13);}));
+{const q=new URLSearchParams(location.search).get('tk');if(q==='both')tkMode='both';if(q==='dry')tkWaterOK=false;}
+Lab.add(13,lab13,{tkc:400});
+
+/* ---------- Lab 14: kettle state machine ---------- */
+const SMS={idle:[.17,.45,'待机 Idle',['entry / LED 灭']],heat:[.52,.17,'加热 Heating',['entry / 继电器开','exit / 继电器关']],
+  warm:[.83,.45,'保温 KeepWarm',['do / 温度维持 ±3 °C']],fault:[.52,.78,'故障 Fault',['entry / 断电、报警']]};
+/* [from,to,event,guard,effect,label anchor] */
+const SMT=[['idle','heat','start','水够',''],['idle','idle','start','水不够','闪烁「请加水」'],
+  ['heat','warm','reach','保温开','蜂鸣一声'],['heat','idle','reach','保温关','蜂鸣三声'],['heat','idle','stop','',''],['heat','fault','dry','','记录故障码'],
+  ['heat','idle','lift',''],['warm','idle','lift',''],['warm','idle','after','',''],['warm','idle','stop','',''],['fault','idle','reset','已冷却','清除故障码'],['fault','fault','reset','未冷却','继续报警']];
+const SME=[['start','按 Start'],['reach','水温到达目标'],['stop','按 Stop'],['after','after(30 min)'],['dry','检测到干烧'],['lift','从底座拿起'],['reset','长按复位']];
+let smS='idle',smWater=true,smWarm=true,smCool=true,smLastT=null,smLog=['初始伪状态 ● → 待机：上电后进入待机，执行 entry / LED 灭。'],smLastEv='—';
+$('smEv').innerHTML=SME.map(([k,l])=>`<button data-se="${k}">${esc(l)}</button>`).join('');
+function smCondHtml(){return `<button data-sc="w" aria-pressed="${smWater}">守卫：水够 ${smWater?'✓':'✗'}</button><button data-sc="k" aria-pressed="${smWarm}">保温开关 ${smWarm?'开':'关'}</button><button data-sc="c" aria-pressed="${smCool}">已冷却 ${smCool?'✓':'✗'}</button><button data-sc="r">重来</button>`;}
+function smFire(ev){
+  const label=SME.find(e=>e[0]===ev)[1];smLastEv=label;
+  const cand=SMT.filter(t=>t[0]===smS&&t[2]===ev);
+  const ok=cand.find(t=>!t[3]||(t[3]==='水够'&&smWater)||(t[3]==='水不够'&&!smWater)||(t[3]==='保温开'&&smWarm)||(t[3]==='保温关'&&!smWarm)||(t[3]==='已冷却'&&smCool)||(t[3]==='未冷却'&&!smCool));
+  if(!ok){smLastT=null;smLog.unshift(`事件「${label}」：${SMS[smS][2]} 状态下没有对应的转换，事件被忽略。`);return;}
+  const [fr,to,,g,eff]=ok,parts=[];
+  if(fr!==to||true){const ex=SMS[fr][3].find(s=>s.startsWith('exit'));if(ex&&fr!==to)parts.push('① 旧状态 '+ex);}
+  parts.push((fr!==to?'② ':'')+'转换「'+label+(g?' ['+g+']':'')+(eff?' / '+eff:'')+'」');
+  if(fr!==to){const en=SMS[to][3].find(s=>s.startsWith('entry'));if(en)parts.push('③ 新状态 '+en);}
+  else parts.push('自转换：回到同一个状态'+(SMS[to][3].some(s=>s.startsWith('entry'))?'，会重新执行 entry':''));
+  smLog.unshift(`事件「${label}」：${SMS[fr][2]} → ${SMS[to][2]}。`+parts.join('；')+'。');smS=to;smLastT=ok;
+}
+function lab14(){
+  $('smCond').innerHTML=smCondHtml();
+  $('smCond').querySelectorAll('[data-sc]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.sc;if(k==='w')smWater=!smWater;else if(k==='k')smWarm=!smWarm;else if(k==='c')smCool=!smCool;else{smS='idle';smLastT=null;smLastEv='—';smLog=['重来：回到待机。'];}Lab.draw(14);}));
+  const [x,W,H]=fit($('smc')),nar=W<480,bw=nar?96:150,bh=nar?52:56,f=css('--body');
+  x.strokeStyle=css('--line');x.lineWidth=1.2;x.strokeRect(2,2,W-4,H-4);text(x,'stm 智能水壶',8,16,css('--muted'),11);
+  const P=id=>[SMS[id][0]*W,SMS[id][1]*H];
+  const edge=(id,tx,ty)=>{const [cx,cy]=P(id),dx=tx-cx,dy=ty-cy,s=Math.min(dx?bw/2/Math.abs(dx):1e9,dy?bh/2/Math.abs(dy):1e9);return [cx+dx*s,cy+dy*s];};
+  const pairs={};SMT.forEach(t=>{const k=t[0]+'>'+t[1];(pairs[k]=pairs[k]||[]).push(t);});
+  const keys=Object.keys(pairs);
+  keys.forEach((k,ki)=>{const ts=pairs[k],[a,b]=k.split('>'),hot=smLastT&&ts.includes(smLastT),col=hot?css('--red'):css('--muted');x.strokeStyle=col;x.fillStyle=col;x.lineWidth=hot?2.6:1.3;
+    let mx,my;
+    if(a===b){const [cx,cy]=P(a),ly=cy+bh/2,lx=a==='fault'?cx+bw/2-16:cx-bw/2+16;x.beginPath();x.ellipse(lx,ly+12,14,12,0,0,Math.PI*2);x.stroke();mx=lx+22;my=ly+18;}
+    else{const [ax,ay]=P(a),[bx,by]=P(b);const off=(pairs[b+'>'+a]?1:0)*(a<b?11:-11);const [p0,p1]=a<b?[P(a),P(b)]:[P(b),P(a)];const nx=-(p1[1]-p0[1]),ny=p1[0]-p0[0],nl=Math.hypot(nx,ny)||1;
+      let [sx,sy]=edge(a,bx,by),[ex,ey]=edge(b,ax,ay);sx+=nx/nl*off;sy+=ny/nl*off;ex+=nx/nl*off;ey+=ny/nl*off;
+      x.beginPath();x.moveTo(sx,sy);x.lineTo(ex,ey);x.stroke();const an=Math.atan2(ey-sy,ex-sx);x.beginPath();x.moveTo(ex,ey);x.lineTo(ex-8*Math.cos(an-.4),ey-8*Math.sin(an-.4));x.lineTo(ex-8*Math.cos(an+.4),ey-8*Math.sin(an+.4));x.fill();
+      const tt=k==='heat>fault'?0.3:k==='warm>idle'?0.72:0.5;mx=sx+(ex-sx)*tt+nx/nl*(off?off*1.3:0);my=sy+(ey-sy)*tt+ny/nl*(off?off*1.3:0);}
+    x.fillStyle=hot?css('--red'):css('--panel');x.strokeStyle=col;x.lineWidth=1.3;x.beginPath();x.arc(mx,my,9,0,7);x.fill();x.stroke();
+    text(x,String(ki+1),mx,my+4,hot?css('--panel'):css('--ink'),11,'center');});
+  $('smLegend').innerHTML=keys.map((k,ki)=>{const ts=pairs[k],[a,b]=k.split('>'),hot=smLastT&&ts.includes(smLastT);
+    const lab=ts.map(t=>SME.find(e=>e[0]===t[2])[1]+(t[3]?' ['+t[3]+']':'')+(t[4]?' / '+t[4]:'')).join('；');
+    return `<p style="margin:2px 0${hot?';color:var(--red);font-weight:600':''}">${ki+1}. ${esc(SMS[a][2].split(' ')[0])} → ${esc(SMS[b][2].split(' ')[0])}：${esc(lab)}</p>`;}).join('');
+  /* initial */
+  const [ix,iy]=P('idle');x.fillStyle=css('--ink');x.beginPath();x.arc(ix,iy-bh/2-22,6,0,7);x.fill();x.strokeStyle=css('--ink');x.lineWidth=1.3;x.beginPath();x.moveTo(ix,iy-bh/2-16);x.lineTo(ix,iy-bh/2);x.stroke();
+  Object.entries(SMS).forEach(([id,[fx,fy,name,acts]])=>{const cx=fx*W,cy=fy*H,cur=id===smS;x.fillStyle=cur?css('--accent'):css('--panel');x.strokeStyle=cur?css('--accent'):css('--ink');x.lineWidth=cur?2.5:1.5;
+    x.beginPath();x.roundRect(cx-bw/2,cy-bh/2,bw,bh,12);x.fill();x.stroke();x.strokeStyle=cur?css('--panel'):css('--line');x.lineWidth=1;x.beginPath();x.moveTo(cx-bw/2,cy-bh/2+20);x.lineTo(cx+bw/2,cy-bh/2+20);x.stroke();
+    text(x,name,cx,cy-bh/2+14,cur?css('--panel'):css('--ink'),nar?11:12,'center');acts.forEach((a,i)=>text(x,a,cx,cy-bh/2+34+i*13,cur?css('--panel'):css('--muted'),nar?9:10,'center'));});
+  $('smCur').textContent=SMS[smS][2];$('smLast').textContent=smLastEv;
+  $('smLog').innerHTML=smLog.slice(0,4).map((l,i)=>`<p${i?' style="color:var(--muted)"':''}>${esc(l)}</p>`).join('');
+}
+$('smEv').querySelectorAll('[data-se]').forEach(b=>b.addEventListener('click',()=>{smFire(b.dataset.se);Lab.draw(14);}));
+Lab.add(14,lab14,{smc:360});
 
 Lab.start();
 </script>

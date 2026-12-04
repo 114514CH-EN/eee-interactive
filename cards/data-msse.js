@@ -186,4 +186,54 @@ D('SE9','结构建模：BDD 与 IBD','3ea202737d7a8117ac8ed444f2130a2c',[
 - 第 33 页「marshall access」应为 marshal
 - 课堂版 PDF 36 页，幻灯片编号到 43：少了 13–18 和 36`]
 ]);
+D('SE10','行为建模：活动图、序列图、状态机、用例','3ea202737d7a81dba333f0ed7bc5cc89',[
+['q',r`行为模型和结构模型有什么区别？讲义说系统和环境的交互分哪三类？`,r`- 结构模型（BDD、IBD）是静态的：由什么组成、怎么连
+- 行为模型是动态的：系统和环境交互时发生什么、按什么顺序
+- 三类交互：对象（物质、能量、数据进来被过程变换）、事件（事件触发过程）、消息（一个过程发消息，另一个过程收到后行动）`],
+['q',r`四种行为建模策略分别用哪种 SysML 图？什么时候选它？`,r`- 基于流（flow）→ 活动图：大量控制逻辑、输入输出流、变换数据的算法
+- 基于消息（message）→ 序列图：场景主要是参与者和子系统之间互发消息
+- 基于事件（event）→ 状态机：交互是异步的，不容易写成一串有序事件
+- 用例（use case）→ 用例图：在高层描述用户要的功能`],
+['q',r`活动图里 object flow 和 control flow 有什么区别？`,r`- object flow（实线）：通过动作的 pin 传递物质、能量或信息令牌，回答「传什么」
+- control flow（虚线）：只表示动作的先后顺序，回答「什么时候做」
+- 两种流都可以用 fork、join、decision、merge 分合`],
+['err',r`fork 和 decision、join 和 merge 怎么区分？`,r`- fork（粗线，一进多出）：令牌复制到每一条路，并行
+- decision（菱形，一进多出）：按守卫条件只走一条路
+- join（粗线，多进一出）：每条输入都到了才放行，用来同步
+- merge（菱形，多进一出）：来一个放一个，不等别人。两个令牌同时到 merge，后面的动作会执行两次`],
+['q',r`initial node、activity final、flow final 各是什么？`,r`- initial ●：活动开始时在这里放一个控制令牌
+- activity final ◉：任何令牌到这里，整个活动结束，其他令牌全部作废
+- flow final ⊗：只吃掉到达的这个令牌，结束这一条路，活动继续`],
+['q',r`什么是 activity frame、parameter、pin？`,r`- activity frame：活动的外框，表示一层活动；上层的调用动作调用下层的动作，形成层次
+- parameter：活动的输入输出，画在边框上，例如 {direction = in}、{stream}
+- pin：动作上的小方块，动作从输入 pin 消费令牌，从输出 pin 产出令牌；可以标多重性，如 [1]、[0..1]`],
+['q',r`活动图里的事件和信号有哪三种动作？`,r`- accept event action（左边凹进去的五边形）：等一个事件到来
+- accept time event（沙漏形）：到某个时间或过了一段时间触发
+- send signal action（右边凸出的五边形）：发出一个信号`],
+['q',r`序列图由哪些元素组成？同步和异步消息有什么区别？`,r`- lifeline（竖虚线）：参与者或子系统随时间的交互线；message（横箭头）在 lifeline 之间传递
+- execution（lifeline 上的细长矩形）：收到消息后正在执行的行为
+- 同步消息（实心箭头）：发送方等回复再继续；异步消息（开放箭头）：发完就继续执行
+- 弱顺序：后发的消息可能先到，可以用来表示延迟`],
+['q',r`序列图里的 alt、opt、loop、par 是什么意思？`,r`组合片段（combined fragment），讲义第 26 页的例子用到了：
+- alt：几个分支选一个（像 if / else），用 [条件] 分开
+- opt：条件成立才执行（只有 if）
+- loop：重复
+- par：里面几段并行发生`],
+['q',r`状态机由什么组成？转换的完整写法是什么？`,r`- 状态、事件、转换；还有初始伪状态 ●
+- 转换写成「事件 [守卫] / 动作」，例如「按 Start [水够] / 继电器开」
+- 状态里可以写 entry / （进入时做）、do / （停留期间一直做）、exit / （离开时做）
+- 时间事件：after(60 s)`],
+['err',r`状态机发生一次转换时，exit、转换动作、entry 的执行顺序是什么？`,r`先旧状态的 exit，再转换上的动作，最后新状态的 entry。当前状态下没有对应转换的事件会被忽略。`],
+['q',r`什么时候用状态机？讲义举的是什么例子？`,r`- 实时系统常常是事件驱动、几乎不处理数据：按一下按钮 → 做一件事
+- 只用于能列出有限个状态、由事件引起状态转换的那部分行为
+- 讲义第 28 页例子：监控系统 stm，有 idle、initializing、operating、diagnosing、shutting down 等状态`],
+['q',r`用例图里 include 和 extend 有什么区别？`,r`- «include»：一个用例必定包含另一个用例的功能（例：Monitor Environment 包含 Initialize System）
+- «extend»：在某些条件下额外插入的行为，不是主用例的必要部分（例：Handle Camera Fault 在「camera fault detected」时扩展 Monitor Environment）
+- 用例描述功能需求，不描述非功能需求`],
+['fix',r`Lecture 9 讲义有哪些笔误？`,r`- 第 10 页「Call Action Noes」应为 Nodes
+- 第 28 页「SysML wit notational variations」应为 with
+- 第 32 页总结「User case models」应为 Use case
+- 第 2 页学习目标说 Flow、Message、Event、Function，总结里第四种是 Use case
+- 第 19 页「Simplified Activity Diagram」在 PDF 里是空白页；课堂版少了编号 11、28、29、32、36–38 的幻灯片`]
+]);
 })();
