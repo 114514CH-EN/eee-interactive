@@ -1,7 +1,7 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>电机与变压器实验室</title>
-<meta name="description" content="六个实验：前三个对应一年级 EE 的 Electrical Machines（直流电机转矩–转速、变压器阻抗匹配、桥式整流加电容滤波），实验 4–6 对应二年级 DEEM：有刷直流电机（并励与串励、效率与转速调整率，含 2026 真题）、交流感应电机（转差率、转矩–转速、变频调速）、永磁无刷直流电机（六步换相、限流与转折转速）。预设就是讲义例题、习题和真题。">
-<meta property="og:type" content="website"><meta property="og:site_name" content="EEE 互动学习页"><meta property="og:title" content="电机与变压器实验室"><meta property="og:description" content="六个实验：前三个对应一年级 EE 的 Electrical Machines（直流电机转矩–转速、变压器阻抗匹配、桥式整流加电容滤波），实验 4–6 对应二年级 DEEM：有刷直流电机（并励与串励、效率与转速调整率，含 2026 真题）、交流感应电机（转差率、转矩–转速、变频调速）、永磁无刷直流电机（六步换相、限流与转折转速）。预设就是讲义例题、习题和真题。"><meta property="og:url" content="https://114514ch-en.github.io/eee-interactive/machines-lab/">
+<meta name="description" content="九个实验：前三个对应一年级 EE 的 Electrical Machines（直流电机转矩–转速、变压器阻抗匹配、桥式整流加电容滤波），实验 4–9 对应二年级 DEEM：有刷直流电机（并励与串励、效率与转速调整率，含 2026 真题）、交流感应电机（转差率、转矩–转速、变频调速）、永磁无刷直流电机（六步换相、限流与转折转速）、电容滤波和电感滤波整流器的电源电流与功率因数、方波电流的谐波与有功功率、PWM 逆变与 DC-DC。预设就是讲义例题、习题和真题。">
+<meta property="og:type" content="website"><meta property="og:site_name" content="EEE 互动学习页"><meta property="og:title" content="电机与变压器实验室"><meta property="og:description" content="九个实验：前三个对应一年级 EE 的 Electrical Machines（直流电机转矩–转速、变压器阻抗匹配、桥式整流加电容滤波），实验 4–9 对应二年级 DEEM：有刷直流电机（并励与串励、效率与转速调整率，含 2026 真题）、交流感应电机（转差率、转矩–转速、变频调速）、永磁无刷直流电机（六步换相、限流与转折转速）、电容滤波和电感滤波整流器的电源电流与功率因数、方波电流的谐波与有功功率、PWM 逆变与 DC-DC。预设就是讲义例题、习题和真题。"><meta property="og:url" content="https://114514ch-en.github.io/eee-interactive/machines-lab/">
 <meta name="theme-color" content="#f3f5f2" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0f1513" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,8 +13,8 @@
 <header>
   <div class="tag">ELECTRICAL ENGINEERING 1 · ELECTRICAL MACHINES</div>
   <h1>电机与变压器实验室</h1>
-  <p>六个实验：前三个对应一年级 EE 的 Electrical Machines（直流电机转矩–转速、变压器阻抗匹配、桥式整流加电容滤波），实验 4–6 对应二年级 DEEM：有刷直流电机（并励与串励、效率与转速调整率，含 2026 真题）、交流感应电机（转差率、转矩–转速、变频调速）、永磁无刷直流电机（六步换相、限流与转折转速）。预设就是讲义例题、习题和真题。</p>
-  <nav><a href="../">← 所有互动页</a><a href="#lab1">实验 1 直流电机</a><a href="#lab2">实验 2 变压器匹配</a><a href="#lab3">实验 3 整流滤波</a><a href="#lab4">实验 4 并励与串励</a><a href="#lab5">实验 5 感应电机</a><a href="#lab6">实验 6 无刷直流电机</a></nav>
+  <p>九个实验：前三个对应一年级 EE 的 Electrical Machines（直流电机转矩–转速、变压器阻抗匹配、桥式整流加电容滤波），实验 4–9 对应二年级 DEEM：有刷直流电机（并励与串励、效率与转速调整率，含 2026 真题）、交流感应电机（转差率、转矩–转速、变频调速）、永磁无刷直流电机（六步换相、限流与转折转速）、电容滤波和电感滤波整流器的电源电流与功率因数、方波电流的谐波与有功功率、PWM 逆变与 DC-DC。预设就是讲义例题、习题和真题。</p>
+  <nav><a href="../">← 所有互动页</a><a href="#lab1">实验 1 直流电机</a><a href="#lab2">实验 2 变压器匹配</a><a href="#lab3">实验 3 整流滤波</a><a href="#lab4">实验 4 并励与串励</a><a href="#lab5">实验 5 感应电机</a><a href="#lab6">实验 6 无刷直流电机</a><a href="#lab7">实验 7 电容 vs 电感滤波</a><a href="#lab8">实验 8 谐波与功率</a><a href="#lab9">实验 9 PWM</a></nav>
 </header>
 
 <section class="panel" id="lab1">
@@ -121,6 +121,61 @@
   <div class="read"><div><small>空载 ω<sub>0</sub> / 转折 ω<sub>c</sub></small><b id="b_0" style="font-size:14px"></b></div><div><small>运行点：转速 · 电流</small><b id="b_w" style="font-size:14px"></b></div><div><small>输入 VI / 开关 2IV<sub>OS</sub> / 绕组 I²·2R<sub>ph</sub> / 输出</small><b id="b_p" style="font-size:13px"></b></div><div><small>效率 · 转速调整率</small><b id="b_e" style="font-size:15px"></b></div></div>
   <p class="note"><strong>对照习题 Q5：</strong>空载 ω<sub>0</sub> = (24 − 0.6)/(2 × 0.025) = 468 rad/s = 4469 rpm；堵转转矩 295 mN·m 对应电流 0.295/0.05 = 5.9 A（不限流的话堵转电流是 23.4/0.2 = 117 A，所以这个 295 mN·m 只能来自驱动器限流）；转折转速 (23.4 − 0.2 × 5.9)/0.05 = 444.4 rad/s = 4244 rpm（官方 4249）。(b) 4.68 A 时转速 449.3 rad/s = 4290 rpm，和题目给的一致。这里的效率只扣了开关和绕组损耗，没有算摩擦和铁损。</p>
 </section>
+
+<section class="panel" id="lab7">
+  <div class="tag">实验 7 · DEEM Week 9–10 · Lecture 10–11 · Capacitor vs Inductor Smoothing</div>
+  <h2>电容滤波还是电感滤波：看负载电压，也看电源电流</h2>
+  <p class="lead">同一个二极管桥，输出端要么并一个电容（RC），要么串一个电感（LR）。蓝线是负载电压，橙线是从交流电源流出的电流。电容只在电压峰值附近充电，电源电流是一个个尖脉冲；电感让电流几乎不变，电源电流变成方波。下面的柱子是电源电流的谐波：基波以外的成分越多，功率因数越低，对电网越不友好。</p>
+  <div class="btns" role="group" aria-label="预设"><button data-q="none,10,1000,4,-1,-1,0.7">讲义：不加滤波（10 kΩ）</button><button data-q="C,10,1000,4,-0.658,-1,0.7">讲义：220 nF，10 kΩ，1 kHz</button><button data-q="L,10,50,1.301,-1,-1,0.7">讲义：0.1 H，20 Ω</button><button data-q="L,10,50,0.301,-1,-1,0.7">讲义：0.1 H，2 Ω</button><button data-q="L,14.14,50,0.301,-1,0.477,0.7">Lecture 11：3 H，2 Ω</button><button data-q="C,325,50,1.663,3.301,-1,0">230 V 市电、46 Ω、2 mF</button></div>
+  <div class="controls">
+    <div class="ctl"><label for="qM">滤波</label><select id="qM"><option value="none">不加</option><option value="C" selected>并联电容（RC）</option><option value="L">串联电感（LR）</option></select><span></span></div>
+    <div class="ctl"><label for="qV">电源峰值 V<sub>p</sub> (V)</label><input id="qV" type="range" min="1" max="340" step="0.01" value="10"><output id="qVO"></output></div>
+    <div class="ctl"><label for="qF">频率</label><select id="qF"><option value="50">50 Hz</option><option value="1000" selected>1 kHz</option></select><span></span></div>
+    <div class="ctl"><label for="qR">负载 R（对数）</label><input id="qR" type="range" min="0" max="4.3" step="0.001" value="4"><output id="qRO"></output></div>
+    <div class="ctl"><label for="qC">电容 C（对数，µF）</label><input id="qC" type="range" min="-2" max="4" step="0.001" value="-0.658"><output id="qCO"></output></div>
+    <div class="ctl"><label for="qL">电感 L（对数，H）</label><input id="qL" type="range" min="-3" max="0.7" step="0.001" value="-1"><output id="qLO"></output></div>
+    <div class="ctl"><label for="qD">每个二极管压降 (V)</label><input id="qD" type="range" min="0" max="1" step="0.05" value="0.7"><output id="qDO"></output></div>
+  </div>
+  <div class="stage one"><canvas id="qW" height="260" aria-label="负载电压和电源电流波形"></canvas></div>
+  <div class="stage one"><canvas id="qH" height="190" aria-label="电源电流的谐波"></canvas></div>
+  <div class="read"><div><small>平均输出 V<sub>DC</sub> / 纹波</small><b id="qA" style="font-size:15px"></b></div><div><small>电源电流峰值 / 有效值</small><b id="qI" style="font-size:15px"></b></div><div><small>负载功率 / 电源视在功率 S</small><b id="qP" style="font-size:15px"></b></div><div><small>功率因数 P/S</small><b id="qPF"></b></div><div><small>R 加倍时 V<sub>DC</sub> 变化（调整率）</small><b id="qReg"></b></div></div>
+  <p class="note"><strong>看点：</strong>① 电容滤波输出高（接近峰值）、平，但 R 一变 V<sub>DC</sub> 跟着变（调整率差），电源电流是窄尖峰，峰值是平均电流的好几倍；② 只串电感（没有电容）时负载电流不会断，V<sub>DC</sub> ≈ 2V<sub>p</sub>/π − 2V<sub>D</sub>，和 R 几乎无关（调整率好），但比峰值低；L 越大，电流越平、电源电流越像方波；③ 理想方波电流的功率因数是 2√2/π = 0.900：那 10% 的「缺失功率」就是 3、5、7 次谐波，它们和正弦电压相乘平均为零（Lecture 11，实验 8）。<strong>模型：</strong>理想变压器 1:1，二极管 = 固定压降，电源没有内阻，所以电容的充电电流在二极管刚导通时跳上去（真实电路里会被变压器和导线的电阻削平一些）。</p>
+</section>
+
+<section class="panel" id="lab8">
+  <div class="tag">实验 8 · DEEM Week 10 · Lecture 11 · Harmonics, Active and “Reactive” Power</div>
+  <h2>方波电流 = 一串正弦：只有基波把功率送到负载</h2>
+  <p class="lead">电感滤波的整流器从电网取方波电流 i(t)，电压是正弦 v(t) = V<sub>p</sub> sin ωt。方波可以拆成 1、3、5、7… 次谐波，第 n 次幅度 4I/(nπ)。瞬时功率 p = v × i<sub>n</sub>：n = 1 时 p 总在零以上，平均值就是送到负载的功率；n ≥ 3 时 p 正负各半，一个周期平均为零。把二极管换成晶闸管（下一讲），电流整体滞后一个触发角 α，基波也开始带无功功率。</p>
+  <div class="btns" role="group" aria-label="预设"><button data-h="1,0,11">基波：p 全在零以上</button><button data-h="3,0,11">3 次谐波：平均为零</button><button data-h="5,0,11">5 次谐波</button><button data-h="0,0,11">叠到 11 次</button><button data-h="1,30,11">晶闸管 α = 30°</button><button data-h="1,60,11">α = 60°：更多无功</button></div>
+  <div class="controls">
+    <div class="ctl"><label for="hN">看哪一次谐波（0 = 叠加）</label><input id="hN" type="range" min="0" max="11" step="1" value="1"><output id="hNO"></output></div>
+    <div class="ctl"><label for="hA">触发角 α（°）</label><input id="hA" type="range" min="0" max="90" step="1" value="0"><output id="hAO"></output></div>
+    <div class="ctl"><label for="hM">叠加到第几次</label><input id="hM" type="range" min="1" max="49" step="2" value="11"><output id="hMO"></output></div>
+  </div>
+  <div class="stage one"><canvas id="hW" height="230" aria-label="电压、电流和瞬时功率"></canvas></div>
+  <div class="stage one"><canvas id="hB" height="180" aria-label="各次谐波的平均功率"></canvas></div>
+  <div class="read"><div><small>这一次谐波的幅度 4I/(nπ)</small><b id="hAm"></b></div><div><small>它的平均功率（单位 V<sub>p</sub>I）</small><b id="hP"></b></div><div><small>总有功 P = (2/π)V<sub>p</sub>I cos α</small><b id="hPt" style="font-size:15px"></b></div><div><small>视在功率 S = V<sub>rms</sub>I<sub>rms</sub></small><b id="hS" style="font-size:15px"></b></div><div><small>功率因数 = 0.900 × cos α</small><b id="hPF"></b></div></div>
+  <p class="note"><strong>为什么高次谐波平均为零：</strong>sin(ωt)·sin(nωt) 在一个周期上的积分，n ≠ 1 时为 0（正交性，数学 Week 6 傅里叶级数用的就是它）。所以电网把有用功率只用基波送过来，3、5、7… 次谐波电流只在线路里来回流、发热，还让电压变形。讲义把它们叫 “reactive” 并加了引号：严格说这叫<strong>畸变功率</strong>，和电感电容造成的无功功率（基波相位差）不是一回事，但都让 S 大于 P。</p>
+</section>
+
+<section class="panel" id="lab9">
+  <div class="tag">实验 9 · DEEM Week 11 · Lecture 13 · Pulse Width Modulation</div>
+  <h2>PWM：开关只有开和关，脉冲宽度决定平均值</h2>
+  <p class="lead">用调制波（正弦，频率 f<sub>m</sub>）和载波（三角波，频率 f<sub>s</sub>）比大小：调制波高就输出 1，低就输出 0（信号 A）。再用反相的调制波和同一个载波比，得到信号 B；A − B 是 −1、0、+1 三电平的波形（讲义第 4 页），一个 H 桥就能输出它。滤掉开关频率附近的成分，剩下的就是 f<sub>m</sub> 的正弦：这就是逆变（DC → AC）。调制波换成一条直线（直流），就是 DC-DC 变换和直流电机调速：平均电压 = 占空比 × 电源电压。</p>
+  <div class="btns" role="group" aria-label="预设"><button data-m="sin,20,0.9,AB">讲义：A − B，f<sub>s</sub> = 20 f<sub>m</sub></button><button data-m="sin,20,0.9,A">只看信号 A（0/1）</button><button data-m="sin,6,0.9,AB">f<sub>s</sub> 只有 6 f<sub>m</sub>：很难滤</button><button data-m="sin,60,0.9,AB">f<sub>s</sub> = 60 f<sub>m</sub>：一个小 RC 就够</button><button data-m="dc,20,0.3,A">DC-DC：占空比 30%</button><button data-m="dc,20,0.75,A">电机调速：占空比 75%</button></div>
+  <div class="controls">
+    <div class="ctl"><label for="wT">调制波</label><select id="wT"><option value="sin">正弦（逆变）</option><option value="dc">直流（DC-DC / 调速）</option></select><span></span></div>
+    <div class="ctl"><label for="wF">开关频率 / 调制频率 f<sub>s</sub>/f<sub>m</sub></label><input id="wF" type="range" min="3" max="80" step="1" value="20"><output id="wFO"></output></div>
+    <div class="ctl"><label for="wA">调制深度 m（正弦幅度 / 占空比）</label><input id="wA" type="range" min="0" max="1" step="0.01" value="0.9"><output id="wAO"></output></div>
+    <div class="ctl"><label for="wO">输出</label><select id="wO"><option value="AB">A − B（三电平）</option><option value="A">只用 A（0 / 1）</option></select><span></span></div>
+  </div>
+  <div class="stage one"><canvas id="wC" height="200" aria-label="调制波与载波"></canvas></div>
+  <div class="stage one"><canvas id="wP" height="200" aria-label="PWM 输出和滤波后的波形"></canvas></div>
+  <div class="stage one"><canvas id="wS" height="170" aria-label="PWM 输出的频谱"></canvas></div>
+  <div class="read"><div><small>基波（f<sub>m</sub>）幅度 / 平均值</small><b id="wFu" style="font-size:15px"></b></div><div><small>最低的开关谐波在</small><b id="wLo" style="font-size:15px"></b></div><div><small>滤波器：截止取 f<sub>m</sub> 和 f<sub>s</sub> 的几何平均</small><b id="wFc" style="font-size:15px"></b></div><div><small>滤后残余纹波（峰–峰）</small><b id="wRp"></b></div></div>
+  <p class="note"><strong>面积 = 平均值：</strong>一个开关周期 T<sub>s</sub> 里，高电平持续 D·T<sub>s</sub>，平均值 = D × 高电平。调制波慢慢变，D 跟着变，平均值就描出了调制波。<strong>为什么 f<sub>s</sub> ≫ f<sub>m</sub> 好：</strong>要保留的在 f<sub>m</sub>，要去掉的在 f<sub>s</sub> 附近，两者隔得越远，低通滤波器越容易做（电感电容越小），讲义第 4 页最后一句就是这个意思。<strong>三电平的好处：</strong>看频谱，A − B 在 f<sub>s</sub> 处的成分相减抵消了，最低的开关谐波挪到 2f<sub>s</sub> 附近，等于开关频率翻了一倍；只用 A 时 f<sub>s</sub> 处有一根大谱线。</p>
+</section>
+
 
 </div>
 
@@ -326,6 +381,132 @@ document.querySelectorAll('#lab6 [data-bl]').forEach(b=>b.addEventListener('clic
 const blAnim=Lab.anim(6,$('bst'),dt=>{const s=$('bA');s.value=(+s.value+dt*90)%360;Lab.draw(6);},()=>bl.play);
 $('bPlay').addEventListener('click',()=>{bl.play=!bl.play;$('bPlay').textContent=bl.play?'⏸ 暂停':'▶ 让转子转起来';Lab.kick(blAnim);});
 Lab.add(6,lab6,{bst:240,btw:240});
+
+/* ================= DEEM Week 9–11: labs 7–9 ================= */
+function setFrom(sel,attr,ids,after){document.querySelectorAll(sel).forEach(b=>b.addEventListener('click',()=>{b.dataset[attr].split(',').forEach((v,i)=>$(ids[i]).value=v);after();}));
+  ids.forEach(id=>{$(id).addEventListener('input',after);$(id).addEventListener('change',after);});}
+const near=(a,b)=>Math.abs(a-b)<1e-6*Math.max(1,Math.abs(a),Math.abs(b));
+/* ---- Lab 7: rectifier with C or L ---- */
+const Q7=['qM','qV','qF','qR','qC','qL','qD'];
+function rectSim(mode,Vp,f,R,C,L,Vd){
+  const T=1/f,n=2400,dt=T/n,cyc=mode==='L'?Math.min(60,Math.max(8,Math.ceil(6*L/R/T))):(mode==='C'?Math.min(60,Math.max(8,Math.ceil(6*R*C/T))):2);
+  let vc=Math.max(0,Vp-2*Vd),iL=Math.max(0,(2*Vp/Math.PI-2*Vd)/R);const out=[];
+  for(let k=0;k<cyc*n;k++){const t=k*dt,v=Vp*Math.sin(2*Math.PI*f*t),av=Math.abs(v),dr=av-2*Vd;let vo,is;
+    if(mode==='none'){vo=Math.max(0,dr);is=Math.sign(v)*vo/R;}
+    else if(mode==='C'){const vd=vc*Math.exp(-dt/(R*C));let ic=0;if(dr>vd){ic=C*(dr-vd)/dt+dr/R;vc=dr;}else vc=vd;vo=vc;is=Math.sign(v)*ic;}
+    else{iL=Math.max(0,(iL+dt*dr/L)/(1+dt*R/L));vo=iL*R;is=Math.sign(v)*iL;}
+    if(k>=(cyc-1)*n)out.push([t-(cyc-1)*T,v,vo,is]);}
+  return out;}
+function stats(out,R){const N=out.length;let s=0,s2=0,mx=-1e9,mn=1e9,pl=0,ps=0,i2=0,ip=0;
+  out.forEach(([,v,vo,is])=>{s+=vo;mx=Math.max(mx,vo);mn=Math.min(mn,vo);pl+=vo*vo/R;ps+=v*is;i2+=is*is;ip=Math.max(ip,Math.abs(is));});
+  return {vdc:s/N,rip:mx-mn,P:pl/N,Ps:ps/N,Irms:Math.sqrt(i2/N),Ipk:ip};}
+function lab7(){
+  const mode=$('qM').value,Vp=val('qV'),f=+$('qF').value,R=10**val('qR'),C=10**val('qC')*1e-6,L=10**val('qL'),Vd=val('qD');
+  $('qVO').textContent=fmt(Vp,4)+' V（'+fmt(Vp/Math.SQRT2,3)+' V rms）';$('qRO').textContent=SI(R,'Ω');$('qCO').textContent=SI(C,'F');$('qLO').textContent=SI(L,'H');$('qDO').textContent=Vd+' V';
+  $('qC').closest('.ctl').style.opacity=mode==='C'?1:0.45;$('qL').closest('.ctl').style.opacity=mode==='L'?1:0.45;
+  pressGroup('#lab7 [data-q]',b=>{const p=b.dataset.q.split(',');return p[0]===mode&&near(+p[1],Vp)&&+p[2]===f&&near(+p[3],val('qR'))&&(mode!=='C'||near(+p[4],val('qC')))&&(mode!=='L'||near(+p[5],val('qL')))&&near(+p[6],Vd);});
+  const out=rectSim(mode,Vp,f,R,C,L,Vd),st=stats(out,R),T=1/f;
+  const st2=stats(rectSim(mode,Vp,f,2*R,C,L,Vd),2*R);
+  /* waveforms */
+  const [x,W,H]=fit($('qW'));const Imax=Math.max(st.Ipk,1e-9),sc=Vp/Imax*0.9;
+  const a=axes(x,W,H,{x0:0,x1:T,y0:-Vp*1.15,y1:Vp*1.2,xt:[0,T/4,T/2,3*T/4,T],xf:v=>fmt(v*1000,3)+' ms',yt:[-Vp,0,Vp],yf:v=>fmt(v,3),title:`灰 电源电压　蓝 负载电压　橙 电源电流（峰值 ${SI(st.Ipk,'A')}）`,pl:44,pr:10});
+  const line=(k,col,lw,s=1)=>{x.strokeStyle=col;x.lineWidth=lw;x.beginPath();out.forEach((o,i)=>{const X=a.X(o[0]),Y=a.Y(o[k]*s);i?x.lineTo(X,Y):x.moveTo(X,Y);});x.stroke();};
+  line(1,css('--grid'),1.4);line(3,css('--amp'),2.2,sc);line(2,css('--blue'),2.6);
+  x.setLineDash([5,4]);plot(x,a.X,a.Y,()=>st.vdc,0,T,css('--red'),1.2,2);x.setLineDash([]);text(x,'V_DC '+fmt(st.vdc,3)+' V',W-a.pr-4,a.Y(st.vdc)-6,css('--red'),11,'right');
+  /* harmonics of source current (DFT over one cycle) */
+  const N=out.length,hm=[];for(let n=1;n<=15;n++){let re=0,im=0;out.forEach((o,i)=>{const th=2*Math.PI*n*i/N;re+=o[3]*Math.cos(th);im+=o[3]*Math.sin(th);});hm.push(2*Math.hypot(re,im)/N);}
+  const [y,W2,H2]=fit($('qH'));const h1=hm[0]||1e-12;
+  const b=axes(y,W2,H2,{x0:0.4,x1:15.6,y0:0,y1:1.1,xt:[1,3,5,7,9,11,13,15],yt:[0,0.5,1],yf:v=>Math.round(v*100)+'%',title:'电源电流各次谐波幅度（相对基波）',pl:40,pr:10,xl:'n'});
+  hm.forEach((m,i)=>{const n=i+1,r=m/h1;if(r<1e-3)return;y.fillStyle=css(n===1?'--green':'--amp');const bw=Math.max(4,(b.X(1.35)-b.X(1))),X=b.X(n)-bw/2;y.fillRect(X,b.Y(Math.min(r,1.1)),bw,b.Y(0)-b.Y(Math.min(r,1.1)));if(r>0.04&&W2>380)text(y,Math.round(r*100)+'%',b.X(n),b.Y(Math.min(r,1.1))-4,css('--muted'),10,'center');});
+  const thd=Math.sqrt(hm.slice(1).reduce((s,m)=>s+m*m,0))/h1;
+  /* readouts */
+  $('qA').textContent=`${fmt(st.vdc,4)} V / ${fmt(st.rip,3)} V`;
+  $('qI').textContent=`${SI(st.Ipk,'A')} / ${SI(st.Irms,'A')}`;
+  const S=Vp/Math.SQRT2*st.Irms;$('qP').textContent=`${SI(st.P,'W')} / ${SI(S,'VA')}`;
+  $('qPF').textContent=S>0?fmt(st.Ps/S,3)+`（THD ${Math.round(thd*100)}%）`:'—';
+  const reg=(st2.vdc-st.vdc)/st.vdc*100;$('qReg').textContent=(reg>=0?'+':'')+fmt(reg,2)+'%';
+}
+setFrom('#lab7 [data-q]','q',Q7,()=>Lab.draw(7));
+Lab.add(7,lab7,{qW:230,qH:170});
+
+/* ---- Lab 8: square-wave current harmonics and power ---- */
+function lab8(){
+  const n=val('hN'),al=val('hA')*Math.PI/180,M=val('hM'),I=1,Vp=1,w=2*Math.PI;
+  $('hNO').textContent=n?n+' 次':'叠加 1…'+M;$('hAO').textContent=val('hA')+'°';$('hMO').textContent=M;
+  pressGroup('#lab8 [data-h]',b=>{const p=b.dataset.h.split(',').map(Number);return p[0]===n&&p[1]===val('hA')&&p[2]===M;});
+  const sq=t=>Math.sign(Math.sin(w*t-al))*I;
+  const harm=(k,t)=>4*I/(k*Math.PI)*Math.sin(k*(w*t-al));
+  const sum=t=>{let s=0;for(let k=1;k<=M;k+=2)s+=harm(k,t);return s;};
+  const iSel=n===0?sum:(n%2?(t=>harm(n,t)):(()=>0));
+  const [x,W,H]=fit($('hW'));
+  const a=axes(x,W,H,{x0:0,x1:2,y0:-1.6,y1:1.6,xt:[0,0.5,1,1.5,2],xf:v=>v+'T',yt:[-1,0,1],title:`灰 v　虚线 方波 i　橙 ${n===0?'1…'+M+' 次叠加':n+' 次谐波'}　绿 p = v·i`,pl:34,pr:10});
+  x.save();x.beginPath();x.rect(a.pl,a.pt,W-a.pl-a.pr,H-a.pt-a.pb);x.clip();
+  /* power fill */
+  const P=t=>Vp*Math.sin(w*t)*iSel(t);x.fillStyle=css('--green');x.globalAlpha=0.22;x.beginPath();x.moveTo(a.X(0),a.Y(0));for(let i=0;i<=600;i++){const t=2*i/600;x.lineTo(a.X(t),a.Y(P(t)));}x.lineTo(a.X(2),a.Y(0));x.closePath();x.fill();x.globalAlpha=1;
+  plot(x,a.X,a.Y,P,0,2,css('--green'),1.6,600);
+  plot(x,a.X,a.Y,t=>Vp*Math.sin(w*t),0,2,css('--muted'),1.6,300);
+  x.setLineDash([5,4]);plot(x,a.X,a.Y,sq,0,2,css('--ink'),1.2,1200);x.setLineDash([]);
+  plot(x,a.X,a.Y,iSel,0,2,css('--amp'),2.4,1200);x.restore();
+  /* bar chart: average power per harmonic, and Q */
+  const [y,W2,H2]=fit($('hB'));const Pn=k=>k===1?2/Math.PI*Math.cos(al):0,Qn=k=>k===1?2/Math.PI*Math.sin(al):0;
+  const b=axes(y,W2,H2,{x0:0,x1:Math.min(M,15)+1.5,y0:0,y1:0.75,xt:[1,3,5,7,9,11,13,15].filter(k=>k<=Math.min(M,15)),yt:[0,0.2,0.4,0.6],yf:v=>v.toFixed(1),title:'每次谐波的平均功率（绿，单位 V_p·I）和基波无功（紫）',pl:38,pr:10,xl:'n'});
+  const bw=Math.max(5,(b.X(1.3)-b.X(1)));
+  for(let k=1;k<=Math.min(M,15);k+=2){const p=Pn(k);y.fillStyle=css('--green');y.fillRect(b.X(k)-bw,b.Y(p),bw,b.Y(0)-b.Y(p));
+    if(k===1){y.fillStyle=css('--purple');y.fillRect(b.X(k),b.Y(Qn(k)),bw,b.Y(0)-b.Y(Qn(k)));}
+    else text(y,'0',b.X(k)-bw/2,b.Y(0)-4,css('--muted'),10,'center');
+    if(k===n){y.strokeStyle=css('--amp');y.lineWidth=2;y.strokeRect(b.X(k)-bw-2,b.Y(0.72),2*bw+4,b.Y(0)-b.Y(0.72));}}
+  const Pt=2/Math.PI*Math.cos(al),S=1/Math.SQRT2*1;
+  $('hAm').textContent=n===0?'—':(n%2?fmt(4/(n*Math.PI),4)+' I':'0（偶次没有）');
+  $('hP').textContent=n===0?fmt(Pt,4):fmt(n===1?Pt:0,4);
+  $('hPt').textContent=fmt(Pt,4)+' V_p·I';$('hS').textContent=fmt(S,4)+' V_p·I';$('hPF').textContent=fmt(Pt/S,4);
+}
+setFrom('#lab8 [data-h]','h',['hN','hA','hM'],()=>Lab.draw(8));
+Lab.add(8,lab8,{hW:210,hB:170});
+
+/* ---- Lab 9: PWM ---- */
+function lab9(){
+  const typ=$('wT').value,r=val('wF'),m=val('wA'),o=$('wO').value;
+  $('wFO').textContent=r+' 倍';$('wAO').textContent=typ==='dc'?Math.round(m*100)+'%':fmt(m,2);
+  pressGroup('#lab9 [data-m]',b=>{const p=b.dataset.m.split(',');return p[0]===typ&&+p[1]===r&&near(+p[2],m)&&p[3]===o;});
+  /* time in units of modulation period, 2 periods */
+  const tri=t=>{const u=(t*r)%1;return u<0.5?-1+4*u:3-4*u;};
+  const mod=t=>typ==='dc'?2*m-1:m*Math.sin(2*Math.PI*t);
+  const A=t=>mod(t)>tri(t)?1:0,B=t=>(typ==='dc'?-(2*m-1):-mod(t))>tri(t)?1:0;
+  const out=o==='AB'&&typ==='sin'?(t=>A(t)-B(t)):A;
+  const N=4096,ts=[...Array(N)].map((_,i)=>2*i/N),sig=ts.map(out);
+  /* first-order RC low-pass at fc = sqrt(fm*fs), applied over 4 periods to settle */
+  const fc=Math.sqrt(r),tau=1/(2*Math.PI*fc),dt=2/N;let y=typ==='dc'?m:0;const filt=[];
+  for(let pass=0;pass<3;pass++)for(let i=0;i<N;i++){y+=(sig[i]-y)*dt/(tau+dt);if(pass===2)filt.push(y);}
+  /* plots */
+  const [x,W,H]=fit($('wC'));const a=axes(x,W,H,{x0:0,x1:2,y0:-1.3,y1:1.3,xt:[0,0.5,1,1.5,2],xf:v=>v+'/f_m',yt:[-1,0,1],title:typ==='sin'?'橙：三角载波（f_s）　蓝：调制波 A　紫虚线：反相调制波 B':'橙：三角载波　蓝：直流调制电平',pl:30,pr:10});
+  x.save();x.beginPath();x.rect(a.pl,a.pt,W-a.pl-a.pr,H-a.pt-a.pb);x.clip();
+  plot(x,a.X,a.Y,tri,0,2,css('--amp'),1.2,Math.min(4000,r*40+200));plot(x,a.X,a.Y,mod,0,2,css('--blue'),2.4,400);
+  if(o==='AB'&&typ==='sin'){x.setLineDash([5,4]);plot(x,a.X,a.Y,t=>-mod(t),0,2,css('--purple'),1.6,400);x.setLineDash([]);}x.restore();
+  const [p,W2,H2]=fit($('wP'));const lo=o==='AB'&&typ==='sin'?-1.3:-0.2;
+  const b=axes(p,W2,H2,{x0:0,x1:2,y0:lo,y1:1.3,xt:[0,0.5,1,1.5,2],xf:v=>v+'/f_m',yt:lo<0&&lo<-1?[-1,0,1]:[0,0.5,1],title:`黑：PWM 输出（${o==='AB'&&typ==='sin'?'A − B':'A'}）　绿：一阶 RC 低通后`,pl:30,pr:10});
+  p.strokeStyle=css('--ink');p.lineWidth=1.3;p.beginPath();sig.forEach((v,i)=>{const X=b.X(ts[i]);if(i){p.lineTo(X,b.Y(sig[i-1]));p.lineTo(X,b.Y(v));}else p.moveTo(X,b.Y(v));});p.stroke();
+  p.strokeStyle=css('--green');p.lineWidth=2.6;p.beginPath();filt.forEach((v,i)=>i?p.lineTo(b.X(ts[i]),b.Y(v)):p.moveTo(b.X(ts[i]),b.Y(v)));p.stroke();
+  /* spectrum via DFT up to harmonic 3r */
+  const K=Math.min(2*(2*r+3),400),amps=[];for(let k=0;k<=K;k++){let re=0,im=0;for(let i=0;i<N;i++){const th=2*Math.PI*k*i/N;re+=sig[i]*Math.cos(th);im+=sig[i]*Math.sin(th);}amps.push((k?2:1)*Math.hypot(re,im)/N);}
+  /* bins: 2 periods => bin index k corresponds to k/2 f_m */
+  const [s,W3,H3]=fit($('wS'));const fmax=K/2;
+  const c=axes(s,W3,H3,{x0:0,x1:fmax,y0:0,y1:1.05,xt:[0,r,2*r].filter(v=>v<=fmax),xf:v=>v===0?'0':v===r?'f_s':'2f_s',yt:[0,0.5,1],title:'频谱：绿 = 要的（f_m 或直流），红 = 开关频率附近',pl:30,pr:10,xl:'f'});
+  if(typ==='sin')text(s,'f_m',c.X(1)+4,c.Y(Math.min(amps[2],1))+12,css('--green'),11);
+  amps.forEach((v,k)=>{if(v<0.01)return;const f=k/2,col=(typ==='dc'&&k===0)||(typ==='sin'&&k===2)?'--green':'--red';s.strokeStyle=css(col);s.lineWidth=Math.max(1.5,(c.X(0.5)-c.X(0))*0.6);s.beginPath();s.moveTo(c.X(f),c.Y(0));s.lineTo(c.X(f),c.Y(Math.min(v,1.05)));s.stroke();});
+  /* readouts */
+  const fund=typ==='dc'?amps[0]:amps[2];
+  const theo=typ==='dc'?m:(o==='AB'?m:m/2);
+  $('wFu').textContent=typ==='dc'?`平均 ${fmt(fund,3)}（理论 D = ${fmt(m,2)}）`:`${fmt(fund,3)}（理论 ${o==='AB'?'m':'m/2'} = ${fmt(theo,3)}）`;
+  let lowk=-1;for(let k=(typ==='dc'?1:3);k<=K;k++){if(typ==='sin'&&k===2)continue;if(amps[k]>0.02){lowk=k;break;}}
+  $('wLo').textContent=lowk>0?fmt(lowk/2,3)+' f_m':'—';
+  $('wFc').textContent=fmt(fc,3)+' f_m';
+  const tail=filt.slice(N/2);let mx=-9,mn=9;
+  if(typ==='dc'){tail.forEach(v=>{mx=Math.max(mx,v);mn=Math.min(mn,v);});$('wRp').textContent=fmt(mx-mn,3);}
+  else{/* ripple = deviation from best-fit sinusoid at f_m */let re=0,im=0;filt.forEach((v,i)=>{re+=v*Math.cos(2*Math.PI*ts[i]);im+=v*Math.sin(2*Math.PI*ts[i]);});re*=2/N;im*=2/N;let dmax=-9,dmin=9;filt.forEach((v,i)=>{const d=v-(re*Math.cos(2*Math.PI*ts[i])+im*Math.sin(2*Math.PI*ts[i]));dmax=Math.max(dmax,d);dmin=Math.min(dmin,d);});$('wRp').textContent=fmt(dmax-dmin,3);}
+}
+setFrom('#lab9 [data-m]','m',['wT','wF','wA','wO'],()=>Lab.draw(9));
+Lab.add(9,lab9,{wC:180,wP:180,wS:160});
+
 
 Lab.start();
 </script>

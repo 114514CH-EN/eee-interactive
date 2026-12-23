@@ -50,7 +50,7 @@ BLURB = {
     'acpower-lab': ('AC Power', '瞬时功率、功率因数校正、最大功率传输、三相功率'),
     'alu-lab': ('Programmable Circuits / Lab 2', '补码转盘、4 位 ALU 与标志位、硬件 PWM、光敏电阻 + ADC'),
     'filter-lab': ('Communications Circuits', 'RC / RL 滤波器 Bode 图、串联 RLC 谐振、三种阻尼'),
-    'machines-lab': ('EE1 Electrical Machines / DEEM EM Week 5–8', '直流电机转矩–转速、变压器阻抗匹配、桥式整流与电容滤波、并励与串励直流电机、感应电机转差与变频调速、无刷直流电机六步换相'),
+    'machines-lab': ('EE1 Electrical Machines / DEEM EM Week 5–11', '直流电机转矩–转速、变压器阻抗匹配、桥式整流与电容滤波、并励与串励直流电机、感应电机转差与变频调速、无刷直流电机六步换相、电容 vs 电感滤波整流器、方波电流谐波与功率因数、PWM 逆变与 DC-DC'),
     'bench-lab': ('实验课 Lab 1 / 3 / 5', '分压器、示波器读数、RC 相移、热敏电阻温度计、LED 限流、机器人蛇'),
 }
 
@@ -81,7 +81,7 @@ KEYWORDS = {
     'acpower-lab': '功率 power 功率因数 power factor 无功 视在 三相 three-phase 最大功率传输',
     'alu-lab': '补码 complement alu 加法器 标志位 pwm adc arduino 光敏电阻',
     'filter-lab': '滤波 filter bode 谐振 resonance q 带宽 阻尼 damping rc rl rlc 低通 高通',
-    'machines-lab': '电机 motor 直流 转矩 torque 转速 变压器 匹配 整流 rectifier 电容滤波 并励 shunt 串励 series 有刷 brushed 反电动势 back emf 效率 efficiency 调整率 regulation deem 感应电机 induction 转差 slip 鼠笼 squirrel cage 旋转磁场 rotating field 变频 vfd 无刷 brushless bldc 永磁 permanent magnet 换相 commutation 逆变器 inverter',
+    'machines-lab': '电机 motor 直流 转矩 torque 转速 变压器 匹配 整流 rectifier 电容滤波 并励 shunt 串励 series 有刷 brushed 反电动势 back emf 效率 efficiency 调整率 regulation deem 感应电机 induction 转差 slip 鼠笼 squirrel cage 旋转磁场 rotating field 变频 vfd 无刷 brushless bldc 永磁 permanent magnet 换相 commutation 逆变器 inverter 电感滤波 inductor smoothing 功率因数 power factor 谐波 harmonics 畸变 distortion 无功 reactive 有功 active 晶闸管 thyristor 触发角 firing angle pwm 脉宽调制 pulse width modulation 占空比 duty cycle dc-dc 逆变 inversion 载波 carrier 调制 modulation',
     'bench-lab': '实验 lab 实验课 virtualbench 分压器 voltage divider 示波器 oscilloscope 触发 trigger 探头 probe 电容 capacitor 相位 phase 热敏电阻 thermistor ntc 运放 op-amp led 数据表 datasheet 限流 机器人 robot snake arduino 光敏三极管',
 }
 
